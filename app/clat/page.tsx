@@ -72,9 +72,9 @@ export default function CLATPage() {
         </section>
 
         {/* Batch Options */}
-        <section className="py-20 bg-slate-50">
+        <section className="py-4 bg-slate-50">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
+            <div className="text-center mb-4">
               <h2 className="text-3xl font-bold mb-4">Our CLAT Batch Options</h2>
               <p className="text-slate-600 max-w-2xl mx-auto">
                 Choose the program that fits your academic timeline and career goals.
