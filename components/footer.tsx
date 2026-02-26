@@ -1,3 +1,5 @@
+"use client";
+
 import { Logo } from "@/components/logo";
 import {
   MapPin,
@@ -6,71 +8,84 @@ import {
   Instagram,
   Facebook,
   Linkedin,
-  Twitter,
+  Youtube,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export function Footer() {
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setIsSubmitting(false);
+    router.push("/thank-you");
+  };
+
   return (
     <footer className="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
-          <div className="space-y-6">
+          <div className="flex flex-col items-center space-y-6 text-center">
             <Link href="/" className="inline-block">
               <Logo size="default" showTagline={true} />
             </Link>
-            <p className="text-sm leading-relaxed text-slate-500">
+            <p className="text-sm leading-relaxed text-slate-500 max-w-xs text-center">
               Bengaluru's premier offline coaching institute for CLAT, IPMAT,
               and Management entrance exams. In-person mentorship for students
               dreaming of top NLUs and IIMs.
             </p>
-            <div className="space-y-2">
-              <div className="inline-block bg-orange-600/10 border border-orange-600/20 rounded-full px-3 py-1">
-                <p className="text-xs text-orange-400 font-bold uppercase tracking-wide">
-                  Offline Coaching Since 2019
+            <div className="flex flex-col gap-2 w-full max-w-[240px] items-center">
+              <div className="w-full bg-orange-600/10 border border-orange-600/20 rounded-full px-4 py-2 text-center">
+                <p className="text-[10px] text-orange-400 font-bold uppercase tracking-wider whitespace-nowrap">
+                  Offline Coaching Since 2023
                 </p>
               </div>
-              <div className="inline-block bg-indigo-600/10 border border-indigo-600/20 rounded-full px-3 py-1 ml-2">
-                <p className="text-xs text-indigo-400 font-bold uppercase tracking-wide">
+              <div className="w-full bg-indigo-600/10 border border-indigo-600/20 rounded-full px-4 py-2 text-center">
+                <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-wider whitespace-nowrap">
                   Classroom-Based Learning
                 </p>
               </div>
             </div>
-            <div className="flex space-x-4">
+            <div className="flex justify-center space-x-4 pt-2">
               <Link
-                href="https://instagram.com/resultprep"
+                href="https://www.instagram.com/resultprep_law"
                 target="_blank"
-                className="hover:text-orange-400 transition-colors"
+                className="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-500 hover:bg-pink-500 hover:text-white transition-all duration-300 shadow-sm"
               >
                 <Instagram className="h-5 w-5" />
               </Link>
               <Link
-                href="https://facebook.com/resultprep"
+                href="https://www.facebook.com/resultprepblr"
                 target="_blank"
-                className="hover:text-orange-400 transition-colors"
+                className="w-10 h-10 rounded-full bg-blue-600/10 flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 shadow-sm"
               >
                 <Facebook className="h-5 w-5" />
               </Link>
               <Link
-                href="https://linkedin.com/company/resultprep"
+                href="https://www.linkedin.com/company/resultprep"
                 target="_blank"
-                className="hover:text-orange-400 transition-colors"
+                className="w-10 h-10 rounded-full bg-blue-700/10 flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all duration-300 shadow-sm"
               >
                 <Linkedin className="h-5 w-5" />
               </Link>
               <Link
-                href="https://twitter.com/resultprep"
+                href="https://www.youtube.com/@Resultprepblr"
                 target="_blank"
-                className="hover:text-orange-400 transition-colors"
+                className="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 shadow-sm"
               >
-                <Twitter className="h-5 w-5" />
+                <Youtube className="h-5 w-5" />
               </Link>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-6">
+          <div className="space-y-6 text-center">
             <h4 className="text-white font-bold text-lg">Quick Links</h4>
             <ul className="space-y-3 text-sm">
               <li>
@@ -87,14 +102,6 @@ export function Footer() {
                   className="hover:text-orange-400 transition-colors"
                 >
                   About ResultPrep
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/results"
-                  className="hover:text-orange-400 transition-colors"
-                >
-                  Our Results
                 </Link>
               </li>
               <li>
@@ -118,7 +125,7 @@ export function Footer() {
                   href="/blog"
                   className="hover:text-orange-400 transition-colors"
                 >
-                  Blog & Resources
+                  Blogs
                 </Link>
               </li>
               <li>
@@ -133,7 +140,7 @@ export function Footer() {
           </div>
 
           {/* Programs */}
-          <div className="space-y-6">
+          <div className="space-y-6 text-center">
             <h4 className="text-white font-bold text-lg">Our Programs</h4>
             <ul className="space-y-3 text-sm">
               <li>
@@ -196,17 +203,17 @@ export function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="space-y-6 text-center">
             <h4 className="text-white font-bold text-lg">Get in Touch</h4>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-start space-x-3">
+            <ul className="space-y-4 text-sm flex flex-col items-start text-left">
+              <li className="flex items-start space-x-3 max-w-[300px] text-left">
                 <MapPin className="h-5 w-5 text-orange-400 flex-shrink-0 mt-0.5" />
                 <span className="text-slate-500">
                   GSS Complex, 2nd Floor, 601, 16th Cross Rd, HMT Layout,
                   Vidyaranyapura, Bengaluru, Karnataka 560097
                 </span>
               </li>
-              <li className="flex items-center space-x-3">
+              <li className="flex items-center space-x-3 w-full text-left">
                 <Phone className="h-5 w-5 text-orange-400 flex-shrink-0" />
                 <a
                   href="tel:+918970007497"
@@ -215,7 +222,7 @@ export function Footer() {
                   +91-8970007497
                 </a>
               </li>
-              <li className="flex items-center space-x-3">
+              <li className="flex items-center space-x-3 w-full text-left">
                 <Mail className="h-5 w-5 text-orange-400 flex-shrink-0" />
                 <a
                   href="mailto:resultpreptutorial@gmail.com"
@@ -227,7 +234,7 @@ export function Footer() {
             </ul>
             <div className="pt-4">
               <Link href="/contact">
-                <button className="w-full bg-orange-600 hover:bg-orange-700 text-white rounded-full py-3 px-6 font-bold text-sm transition-all">
+                <button className="w-full max-w-[200px] bg-orange-600 hover:bg-orange-700 text-white rounded-full py-3 px-6 font-bold text-sm transition-all mx-auto">
                   Contact Us
                 </button>
               </Link>
@@ -244,16 +251,24 @@ export function Footer() {
               Get expert preparation strategies, exam updates, and exclusive
               resources delivered to your inbox every week.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+            <form
+              onSubmit={handleSubscribe}
+              className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto"
+            >
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-grow h-12 px-5 rounded-full border border-slate-700 bg-slate-800 text-white placeholder:text-slate-500"
+                required
+                className="flex-grow h-12 px-5 rounded-full border border-slate-700 bg-slate-800 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
-              <button className="h-12 px-6 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold whitespace-nowrap transition-colors">
-                Subscribe Now
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="h-12 px-6 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold whitespace-nowrap transition-colors"
+              >
+                {isSubmitting ? "Subscribing..." : "Subscribe Now"}
               </button>
-            </div>
+            </form>
             <p className="text-xs text-slate-500 mt-3">
               Join 5,000+ students already subscribed
             </p>
@@ -267,13 +282,13 @@ export function Footer() {
           </p>
           <div className="flex gap-6">
             <Link
-              href="/privacy"
+              href="/privacy-policy"
               className="hover:text-orange-400 transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/terms"
+              href="/terms-of-service"
               className="hover:text-orange-400 transition-colors"
             >
               Terms of Service

@@ -1,13 +1,21 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
-import { Trophy, Star, Award, TrendingUp, Users, GraduationCap } from "lucide-react"
+import { Trophy, Star, Award, TrendingUp, Users, GraduationCap, MapPin, Quote } from "lucide-react"
 
 export default function ResultsPage() {
+  const topStudents = [
+    { name: "Abhishek", exam: "CLAT", rank: "AIR 44", college: "NLSIU Bangalore", text: "The structured approach at ResultPrep shaped my success. The mentors pushed me to excel every single day, keeping me focused and disciplined.", img: "/Abhishek.webp" },
+    { name: "Preeti", exam: "CLAT", rank: "AIR 91", college: "NLSIU Bangalore", text: "The live mock analysis and immediate feedback were game-changers for my preparation. ResultPrep's offline environment is truly unparalleled.", img: "/Preeti.webp" },
+    { name: "Nitya", exam: "AILET", rank: "AIR 9", college: "NLU Delhi", text: "Achieving this rank wouldn't have been possible without the rigorous classes and doubt-clearing sessions that cleared the hardest concepts.", img: "/Nitya.png" },
+    { name: "Jagyansh", exam: "CLAT", rank: "AIR 314", college: "NLIU Bhopal", text: "ResultPrep's focused environment helped me maintain discipline and stay consistent, which eventually secured my admission in NLIU.", img: "/Jagyansh.png" },
+    { name: "Manya", exam: "CLAT", rank: "AIR 450", college: "GNLU Gandhinagar", text: "The personal attention and curated material equipped me with the perfect strategy to tackle the CLAT exam with confidence.", img: "/Manya.png" },
+  ]
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <Navbar />
-      <main className="flex-grow pt-32 pb-24">
+      <main className="flex-grow pt-32">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-orange-50 to-indigo-50 py-20">
           <div className="container mx-auto px-6 text-center">
@@ -23,224 +31,45 @@ export default function ResultsPage() {
           </div>
         </section>
 
-        {/* Statistics Banner */}
-        <section className="py-16 border-y border-slate-100">
-          <div className="container mx-auto px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
-              {[
-                { icon: Users, number: "1200+", label: "Total Selections" },
-                { icon: Trophy, number: "45", label: "Top 100 Ranks" },
-                { icon: GraduationCap, number: "18", label: "NLUs Covered" },
-                { icon: Award, number: "96%", label: "Success Rate" },
-              ].map((stat, i) => (
-                <div key={i} className="text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-orange-100 mx-auto mb-4 flex items-center justify-center">
-                    <stat.icon className="w-8 h-8 text-orange-600" />
-                  </div>
-                  <div className="text-4xl font-bold text-slate-900 mb-2">{stat.number}</div>
-                  <div className="text-sm text-slate-600 font-medium">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Featured Champions Showcase */}
+        <section className="bg-gradient-to-br from-orange-50 to-indigo-50 pb-24 relative z-10 border-b border-indigo-100/50">
+          <div className="container mx-auto px-6 max-w-4xl">
+            <div className="flex flex-col gap-6">
+              {topStudents.map((student, idx) => (
+                <div key={idx} className="group relative bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                  <div className="flex flex-col md:flex-row">
+                    {/* Image Section - Smaller & contained */}
+                    <div className="w-full md:w-64 h-64 md:h-auto shrink-0 relative flex items-center justify-center bg-slate-50 p-6 border-r border-slate-100">
+                      <div className="w-48 h-48 rounded-full overflow-hidden shadow-lg border-4 border-white relative group-hover:scale-105 transition-transform duration-500">
+                        <img
+                          src={student.img}
+                          alt={student.name}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
 
-        {/* CLAT Toppers 2024 */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-            <div className="mb-16">
-              <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4">CLAT 2024 Toppers</h2>
-              <p className="text-lg text-slate-600">Our students who secured top ranks in National Law Universities</p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  name: "Aditi Sharma",
-                  rank: "AIR 15",
-                  college: "NLSIU Bangalore",
-                  score: "128.5/150",
-                  program: "2-Year Foundation",
-                  gender: "female",
-                },
-                {
-                  name: "Rahul Mehta",
-                  rank: "AIR 28",
-                  college: "NALSAR Hyderabad",
-                  score: "125/150",
-                  program: "1-Year Intensive",
-                  gender: "male",
-                },
-                {
-                  name: "Priya Desai",
-                  rank: "AIR 42",
-                  college: "NLUD Delhi",
-                  score: "122.5/150",
-                  program: "2-Year Foundation",
-                  gender: "female",
-                },
-                {
-                  name: "Arjun Singh",
-                  rank: "AIR 67",
-                  college: "WBNUJS Kolkata",
-                  score: "119/150",
-                  program: "3-Month Crash",
-                  gender: "male",
-                },
-                {
-                  name: "Sneha Kapoor",
-                  rank: "AIR 89",
-                  college: "NLU Jodhpur",
-                  score: "117/150",
-                  program: "1-Year Intensive",
-                  gender: "female",
-                },
-                {
-                  name: "Karthik Reddy",
-                  rank: "AIR 95",
-                  college: "HNLU Raipur",
-                  score: "116.5/150",
-                  program: "2-Year Foundation",
-                  gender: "male",
-                },
-              ].map((topper, i) => (
-                <Card
-                  key={i}
-                  className="border-none shadow-xl rounded-3xl overflow-hidden group hover:scale-105 transition-all duration-300"
-                >
-                  <CardContent className="p-0">
-                    <div className="aspect-[4/5] bg-gradient-to-br from-slate-100 to-slate-200 relative overflow-hidden">
-                      <img src={`/topper-${i + 1}.jpg`} alt={topper.name} className="w-full h-full object-cover" />
-                      <div className="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-white" />
-                        {topper.rank}
+                      {/* Floating Badge */}
+                      <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
+                        <span className="bg-orange-600/90 backdrop-blur-sm text-white text-[10px] font-black tracking-widest px-3 py-1.5 rounded-full uppercase shadow-md">{student.exam}</span>
+                        <span className="bg-slate-900/90 backdrop-blur-sm text-white text-[10px] font-black tracking-widest px-3 py-1.5 rounded-full uppercase shadow-md">{student.rank}</span>
                       </div>
                     </div>
-                    <div className="p-6 space-y-3">
-                      <h3 className="text-2xl font-serif text-slate-900">{topper.name}</h3>
-                      <div className="flex items-center gap-2 text-indigo-600 font-semibold">
-                        <GraduationCap className="w-4 h-4" />
-                        {topper.college}
-                      </div>
-                      <div className="pt-2 border-t border-slate-100 space-y-1 text-sm text-slate-600">
-                        <p>
-                          Score: <span className="font-bold text-slate-900">{topper.score}</span>
-                        </p>
-                        <p>
-                          Program: <span className="font-medium">{topper.program}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* IPMAT Success Stories */}
-        <section className="py-24 bg-slate-50">
-          <div className="container mx-auto px-6">
-            <div className="mb-16">
-              <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4">IPMAT 2024 Success</h2>
-              <p className="text-lg text-slate-600">Students who cracked IIM entrances</p>
-            </div>
+                    {/* Content Section */}
+                    <div className="p-8 md:p-10 flex flex-col justify-center relative flex-grow">
+                      <Quote className="w-12 h-12 text-slate-50 absolute top-8 right-8 rotate-180 z-0 pointer-events-none" />
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { name: "Rohan Kumar", rank: "AIR 12", college: "IIM Indore" },
-                { name: "Anjali Patel", rank: "AIR 24", college: "IIM Rohtak" },
-                { name: "Vishal Jain", rank: "AIR 38", college: "IIM Indore" },
-                { name: "Meera Iyer", rank: "AIR 56", college: "IIM Rohtak" },
-              ].map((topper, i) => (
-                <Card key={i} className="border-none shadow-lg rounded-2xl">
-                  <CardContent className="p-6 text-center">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-100 to-indigo-200 mx-auto mb-4 flex items-center justify-center">
-                      <Award className="w-10 h-10 text-indigo-600" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">{topper.name}</h3>
-                    <div className="text-orange-600 font-bold text-lg mb-1">{topper.rank}</div>
-                    <div className="text-slate-600 text-sm">{topper.college}</div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Year-wise Comparison */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-4xl font-serif text-slate-900 mb-12 text-center">Year-over-Year Growth</h2>
-              <Card className="border-none shadow-xl rounded-3xl">
-                <CardContent className="p-10">
-                  <div className="space-y-8">
-                    {[
-                      { year: "2024", selections: 285, top100: 12, avg: "AIR 450" },
-                      { year: "2023", selections: 242, top100: 9, avg: "AIR 520" },
-                      { year: "2022", selections: 198, top100: 7, avg: "AIR 605" },
-                      { year: "2021", selections: 156, top100: 4, avg: "AIR 720" },
-                    ].map((data, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center justify-between pb-6 border-b border-slate-100 last:border-0"
-                      >
-                        <div className="flex items-center gap-6">
-                          <div className="text-3xl font-bold text-orange-600 w-20">{data.year}</div>
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-3">
-                              <TrendingUp className="w-4 h-4 text-green-600" />
-                              <span className="text-slate-600">
-                                <span className="font-bold text-slate-900">{data.selections}</span> Total Selections
-                              </span>
-                            </div>
-                            <div className="text-sm text-slate-500">
-                              {data.top100} in Top 100 • Avg Rank: {data.avg}
-                            </div>
-                          </div>
+                      <div className="relative z-10 mb-6">
+                        <h3 className="text-3xl font-serif text-slate-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">{student.name}</h3>
+                        <div className="flex items-center gap-2 text-indigo-600 text-sm font-semibold tracking-wide">
+                          <MapPin className="w-4 h-4" />
+                          {student.college}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
 
-        {/* Video Testimonials Section */}
-        <section className="py-24 bg-slate-900 text-white">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-serif mb-4">Hear From Our Toppers</h2>
-              <p className="text-xl text-slate-400">Real students sharing their ResultPrep journey</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              <div className="aspect-video bg-slate-800 rounded-3xl overflow-hidden">
-                <iframe
-                  src="https://www.youtube.com/embed/zCdiR764gKQ"
-                  title="Student Success Story"
-                  className="w-full h-full rounded-3xl"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="aspect-video bg-slate-800 rounded-3xl overflow-hidden relative group cursor-pointer"
-                >
-                  <img
-                    src={`/video-thumb-${i}.jpg`}
-                    alt={`Student testimonial ${i}`}
-                    className="w-full h-full object-cover opacity-60"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
-                    <div>
-                      <h4 className="font-bold text-lg mb-1">Student Success Story {i}</h4>
-                      <p className="text-slate-400 text-sm">AIR Holder shares experience</p>
+                      <p className="text-slate-600 leading-relaxed italic relative z-10 text-lg">
+                        "{student.text}"
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -248,8 +77,46 @@ export default function ResultsPage() {
             </div>
           </div>
         </section>
+
+        {/* Statistics Banner */}
+        <section className="py-24 relative overflow-hidden bg-slate-900 border-t border-slate-900">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
+          <div className="absolute -top-40 -right-40 w-96 h-96 bg-orange-600/20 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="container mx-auto px-6 relative z-10">
+            <div className="text-center mb-16">
+              <span className="text-orange-500 font-bold uppercase tracking-[0.3em] text-sm mb-4 block">
+                By The Numbers
+              </span>
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-6 font-medium">
+                Consistency in <span className="text-orange-500 italic">Excellence</span>
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 max-w-6xl mx-auto">
+              {[
+                { icon: Users, number: "250+", label: "Total Selections", color: "text-orange-400", bg: "bg-orange-400/10", border: "group-hover:border-orange-500/30", shadow: "group-hover:shadow-[0_0_30px_-5px_rgba(249,115,22,0.3)]" },
+                { icon: Trophy, number: "45", label: "Top 500 Ranks", color: "text-indigo-400", bg: "bg-indigo-400/10", border: "group-hover:border-indigo-500/30", shadow: "group-hover:shadow-[0_0_30px_-5px_rgba(129,140,248,0.3)]" },
+                { icon: GraduationCap, number: "16", label: "NLUs Covered", color: "text-emerald-400", bg: "bg-emerald-400/10", border: "group-hover:border-emerald-500/30", shadow: "group-hover:shadow-[0_0_30px_-5px_rgba(52,211,153,0.3)]" },
+                { icon: Award, number: "94%", label: "Success Rate", color: "text-blue-400", bg: "bg-blue-400/10", border: "group-hover:border-blue-500/30", shadow: "group-hover:shadow-[0_0_30px_-5px_rgba(96,165,250,0.3)]" },
+              ].map((stat, i) => (
+                <div key={i} className={`group relative bg-white/5 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/10 transition-all duration-500 hover:-translate-y-2 flex flex-col items-center text-center ${stat.border} ${stat.shadow}`}>
+                  <div className={`w-20 h-20 rounded-[1.5rem] border border-white/5 ${stat.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 ${stat.color}`}>
+                    <stat.icon className="w-10 h-10" />
+                  </div>
+                  <div className="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">{stat.number}</div>
+                  <div className="text-sm text-slate-400 font-bold uppercase tracking-widest">{stat.label}</div>
+                  <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-t from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
       </main>
       <Footer />
-    </div>
+    </div >
   )
 }

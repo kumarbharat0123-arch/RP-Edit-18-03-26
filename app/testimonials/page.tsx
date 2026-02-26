@@ -1,75 +1,45 @@
+"use client"
+
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Star, Quote, Play, User, Users } from "lucide-react"
+import { Star, User, ChevronDown } from "lucide-react"
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
 
 export default function TestimonialsPage() {
-  const studentTestimonials = [
-    {
-      name: "Aryan Malhotra",
-      target: "AIR 12, IPMAT Indore",
-      text: "The offline mentorship at ResultPrep was the turning point. Being in a classroom with focused peers and having instant access to faculty for doubts made all the difference. Online coaching never gave me this level of accountability.",
-      rating: 5,
-      type: "student",
-    },
-    {
-      name: "Sneha Reddy",
-      target: "NLSIU Bangalore, CLAT",
-      text: "I tried online coaching first but couldn't stay focused. ResultPrep's classroom environment eliminated all distractions. The peer learning and group discussions during breaks helped me understand concepts I was struggling with alone.",
-      rating: 5,
-      type: "student",
-    },
-    {
-      name: "Vikram Singh",
-      target: "Delhi University, CUET",
-      text: "The offline crash course's structured schedule forced me to be disciplined. I couldn't skip classes or procrastinate like I did with online lectures. The daily classroom routine prepared me mentally for the exam.",
-      rating: 5,
-      type: "student",
-    },
-    {
-      name: "Priya Sharma",
-      target: "AIR 42, CLAT",
-      text: "Two years of in-person guidance at ResultPrep built my foundation from scratch. My mentor noticed my weak areas and gave me personalized offline practice sessions. That individual attention is impossible in online batch teaching.",
-      rating: 5,
-      type: "student",
-    },
-    {
-      name: "Rohan Kumar",
-      target: "IIM Rohtak, IPMAT",
-      text: "The offline quant drills and live problem-solving sessions on the whiteboard helped me visualize shortcuts. I could never learn speed math tricks from recorded videos the way I learned in person.",
-      rating: 5,
-      type: "student",
-    },
-    {
-      name: "Meera Iyer",
-      target: "NALSAR Hyderabad",
-      text: "Small offline batches meant I wasn't just a number. The faculty knew my name, tracked my progress weekly, and pushed me when I was slacking. Online coaching felt impersonal - this felt like mentorship.",
-      rating: 5,
-      type: "student",
-    },
+  const [visibleCount, setVisibleCount] = useState(15)
+
+  const googleReviews = [
+    { name: "Adarsh kumar", rating: 5, date: "1 month ago", text: "Focused and practical exam preparation... teachers explain concepts clearly... study material is well planned.", initials: "AK" },
+    { name: "Akhilesh Krishna", rating: 5, date: "5 months ago", text: "Promising coaching for Law... management team has experience with Supreme Court and ISRO.", initials: "AK" },
+    { name: "Pranesh K", rating: 5, date: "3 months ago", text: "Committed staff to empower students... great job Chinmoy and Bharat.", initials: "PK" },
+    { name: "mrinal mayank", rating: 5, date: "1 year ago", text: "Guidance from experienced professionals associated with ISRO and Harvard lecturers. Unparalleled learning experience.", initials: "MM" },
+    { name: "Nagaraj B", rating: 5, date: "5 months ago", text: "Very good results and highly professional environment.", initials: "NB" },
+    { name: "Ganesh a Gowda", rating: 5, date: "11 months ago", text: "Amazing facilities and excellent mentorship for competitive exams. The staff is very supportive and the environment is perfect for learning.", initials: "GG" },
+    { name: "kumar shubham", rating: 5, date: "9 months ago", text: "Great place for CLAT and IPMAT preparation. Highly recommended for anyone serious about their career.", initials: "KS" },
+    { name: "Umang Bansal", rating: 5, date: "9 months ago", text: "Excellent faculty and personalized attention to every student. The mentors go above and beyond.", initials: "UB" },
+    { name: "Manav Umashankar", rating: 5, date: "5 months ago", text: "One of the best institutes in Bangalore for law entrance exams.", initials: "MU" },
+    { name: "Kaif ali Khan", rating: 5, date: "5 months ago", text: "The study environment is very motivating and competitive.", initials: "KK" },
+    { name: "Shashi Kiran", rating: 5, date: "1 year ago", text: "Experienced mentors and comprehensive study material.", initials: "SK" },
+    { name: "Madhav Somani", rating: 5, date: "1 year ago", text: "The mock test series is very helpful and similar to actual exams. It helps in building confidence.", initials: "MS" },
+    { name: "Adarsh Jain", rating: 5, date: "1 year ago", text: "Regular doubt clearing sessions helped me improve my weak areas.", initials: "AJ" },
+    { name: "Gaurav Kumar", rating: 5, date: "1 year ago", text: "Supportive management and excellent teaching staff.", initials: "GK" },
+    { name: "Abhinav Singh", rating: 5, date: "1 year ago", text: "Best coaching for management entrance exams like IPMAT.", initials: "AS" },
+    { name: "Rahul Gupta", rating: 5, date: "1 year ago", text: "Structured curriculum and focus on time management.", initials: "RG" },
+    { name: "Shashank Shekhar", rating: 5, date: "1 year ago", text: "Great guidance for AILET and CLAT aspirants.", initials: "SS" },
+    { name: "Priyanshu Raj", rating: 5, date: "1 year ago", text: "Teachers are very approachable and clarify every single doubt.", initials: "PR" },
+    { name: "Harsh Vardhan", rating: 5, date: "1 year ago", text: "Excellent environment for serious aspirants.", initials: "HV" },
+    { name: "Ananya Singh", rating: 5, date: "1 year ago", text: "Highly effective teaching methodology and results calculation.", initials: "AS" },
   ]
 
-  const parentTestimonials = [
-    {
-      name: "Mrs. Sharma",
-      relation: "Mother of Aditi (AIR 15, CLAT)",
-      text: "ResultPrep's offline coaching brought structure to Aditi's routine. Unlike online classes where she'd get distracted, the physical classroom ensured focus. The faculty's personal attention and our regular parent-teacher meetings gave us confidence in her preparation.",
-      rating: 5,
-    },
-    {
-      name: "Mr. Reddy",
-      relation: "Father of Karthik (IIM Indore)",
-      text: "We tried online coaching first, but Karthik wasn't disciplined enough at home. ResultPrep's offline environment changed everything. Fixed timings, classroom discipline, and peer competition motivated him to take preparation seriously.",
-      rating: 5,
-    },
-    {
-      name: "Mrs. Patel",
-      relation: "Mother of Anjali (AIR 24, IPMAT)",
-      text: "The offline coaching model ensured Anjali wasn't glued to screens all day. Real classrooms, face-to-face doubt sessions, and group study culture made learning healthier and more effective than online alternatives.",
-      rating: 5,
-    },
-  ]
+  const visibleReviews = googleReviews.slice(0, visibleCount)
+  const hasMore = visibleCount < googleReviews.length
+
+  const handleLoadMore = () => {
+    setVisibleCount(prev => Math.min(prev + 9, googleReviews.length))
+  }
 
   const faqs = [
     {
@@ -128,124 +98,95 @@ export default function TestimonialsPage() {
     <div className="flex flex-col min-h-screen bg-white">
       <Navbar />
       <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-orange-50 to-indigo-50 py-20">
-          <div className="container mx-auto px-6 text-center">
-            <h1 className="text-5xl md:text-6xl font-serif text-slate-900 mb-6">Success Stories</h1>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Hear from our successful students and their parents about their journey to top NLUs and IIMs
-            </p>
-          </div>
-        </section>
-
-        {/* Student Testimonials */}
-        <section className="py-24 container mx-auto px-6">
-          <div className="mb-12">
-            <h2 className="text-4xl font-serif text-slate-900 mb-2 text-center">What Our Students Say</h2>
-            <p className="text-lg text-slate-600 text-center">Real feedback from rank holders</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {studentTestimonials.map((t, idx) => (
-              <Card key={idx} className="border-none shadow-xl rounded-3xl relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-full -translate-y-16 translate-x-16 group-hover:scale-150 transition-transform duration-700"></div>
-                <CardContent className="p-8 relative z-10">
-                  <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center mb-4">
-                    <User className="w-6 h-6 text-orange-600" />
-                  </div>
-                  <Quote className="w-8 h-8 text-orange-200 mb-4" />
-                  <div className="flex mb-4">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-slate-700 italic mb-6 leading-relaxed">{t.text}</p>
-                  <div className="border-t border-slate-100 pt-4">
-                    <div className="font-bold text-slate-900">{t.name}</div>
-                    <div className="text-sm text-orange-600 font-medium">{t.target}</div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* Parent Testimonials */}
-        <section className="py-24 bg-slate-50">
-          <div className="container mx-auto px-6">
-            <div className="mb-12 text-center">
-              <h2 className="text-4xl font-serif text-slate-900 mb-2">What Parents Say</h2>
-              <p className="text-lg text-slate-600">Trusted by families across India</p>
+        {/* Unified Hero Section */}
+        <section className="bg-gradient-to-br from-orange-50/50 to-indigo-50/50 py-24 relative overflow-hidden">
+          <div className="container mx-auto px-6 relative z-10 text-center flex flex-col items-center gap-10">
+            <div className="flex flex-col items-center gap-4">
+              <h1 className="text-5xl md:text-7xl font-serif text-slate-900">Real Experiences, Real Results</h1>
+              <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                Voices that matter. See how students and parents view their journey with ResultPrep.
+              </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {parentTestimonials.map((t, idx) => (
-                <Card key={idx} className="border-none shadow-xl rounded-3xl bg-white">
-                  <CardContent className="p-8">
-                    <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mb-4">
-                      <Users className="w-6 h-6 text-indigo-600" />
-                    </div>
-                    <div className="flex mb-4">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <p className="text-slate-700 italic mb-6 leading-relaxed">{t.text}</p>
-                    <div className="border-t border-slate-100 pt-4">
-                      <div className="font-bold text-slate-900">{t.name}</div>
-                      <div className="text-sm text-indigo-600 font-medium">{t.relation}</div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* Video Testimonials Section */}
-        <section className="py-24 bg-slate-900 text-white">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-serif mb-4">Video Testimonials</h2>
-              <p className="text-xl text-slate-400">Watch our toppers share their success journey</p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              <div className="aspect-video bg-slate-800 rounded-3xl relative overflow-hidden group border border-slate-700 hover:border-orange-500 transition-all">
-                <iframe
-                  src="https://www.youtube.com/embed/zCdiR764gKQ"
-                  title="Student Success Story"
-                  className="w-full h-full rounded-3xl"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-6 h-6 fill-yellow-400 text-yellow-400" />
+                ))}
               </div>
-              {[
-                { title: "Parent Testimonial", subtitle: "Mr. Reddy on his son's IIM journey" },
-                { title: "IPMAT Success Story", subtitle: "Rohan's tips for quant aptitude" },
-                { title: "Foundation Batch Experience", subtitle: "Priya on 2-year preparation" },
-              ].map((video, idx) => (
-                <div
-                  key={idx}
-                  className="aspect-video bg-slate-800 rounded-3xl relative overflow-hidden group cursor-pointer border border-slate-700 hover:border-orange-500 transition-all"
-                >
-                  <img
-                    src={`/placeholder.svg?height=720&width=1280&query=Indian ${idx === 0 ? "parent testimonial coaching" : "student success story CLAT IPMAT"}`}
-                    alt={video.title}
-                    className="w-full h-full object-cover opacity-60"
-                  />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-t from-slate-900/80 to-transparent">
-                    <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-500 border border-white/20 mb-4">
-                      <Play className="w-7 h-7 text-white fill-white" />
+              <div>
+                <span className="text-3xl font-bold text-slate-900">4.9/5</span>
+                <span className="text-slate-500 ml-2 font-medium">Average student rating across 500+ reviews</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Grid Section */}
+        <section className="py-24 container mx-auto px-6 relative">
+          <div className="max-w-7xl mx-auto relative pb-20 pt-8">
+            <div className="columns-1 md:columns-2 lg:columns-3 gap-8">
+              {visibleReviews.map((review, idx) => (
+                <div key={idx} className="break-inside-avoid group cursor-default mb-16 pt-8">
+                  <div className="relative">
+                    {/* Floating Initials Badge */}
+                    <div className="absolute -top-6 left-8 w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-indigo-600 p-[2px] shadow-xl transform group-hover:-translate-y-2 transition-transform duration-500 z-10">
+                      <div className="w-full h-full rounded-[14px] bg-white flex items-center justify-center text-slate-800 font-bold text-lg">
+                        {review.initials}
+                      </div>
                     </div>
-                    <h3 className="font-bold text-lg mb-1">{video.title}</h3>
-                    <p className="text-slate-400 text-sm">{video.subtitle}</p>
+
+                    {/* Speech Bubble Card */}
+                    <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.05)] group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] p-8 pt-12 transition-all duration-500 relative">
+                      {/* Decorative Background Quote */}
+                      <span className="absolute top-6 right-8 text-8xl font-serif text-slate-50 select-none pointer-events-none opacity-50 group-hover:text-orange-50 transition-colors">"</span>
+
+                      <div className="flex mb-6">
+                        {[...Array(review.rating)].map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+
+                      <p className="text-slate-600 text-[15px] leading-relaxed italic relative z-10 mb-8">
+                        {review.text}
+                      </p>
+
+                      <div className="pt-6 border-t border-slate-50 flex items-center justify-between">
+                        <div>
+                          <div className="font-bold text-slate-900 text-sm">{review.name}</div>
+                          <div className="text-[11px] text-slate-400 font-medium uppercase tracking-widest">{review.date}</div>
+                        </div>
+                        <div className="flex items-center gap-1.5 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+                          <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" className="h-3" />
+                          <span className="text-[10px] text-slate-400 font-bold tracking-tighter">VERIFIED</span>
+                        </div>
+                      </div>
+
+                      {/* Speech Bubble Pointer */}
+                      <div className="absolute -bottom-3 left-12 w-6 h-6 bg-white border-r border-b border-slate-100 rotate-45 rounded-sm"></div>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
+
+            {/* Fading Overlay & Dropdown Arrow */}
+            {hasMore && (
+              <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white via-white/95 to-transparent flex items-end justify-center pb-12 z-20">
+                <button
+                  onClick={handleLoadMore}
+                  className="w-16 h-16 rounded-full bg-white shadow-2xl border border-slate-100 flex items-center justify-center text-slate-300 hover:text-orange-600 hover:border-orange-200 hover:shadow-orange-200/50 hover:-translate-y-2 transition-all duration-500 group animate-bounce"
+                  aria-label="Load more reviews"
+                >
+                  <ChevronDown className="w-10 h-10 group-hover:scale-125 transition-transform" />
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
         {/* FAQ Section */}
-        <section className="py-24">
+        <section className="py-24 bg-slate-50">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-16">

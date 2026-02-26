@@ -1,126 +1,212 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
+import { Quote, GraduationCap, Users2, CheckCircle2 } from "lucide-react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 export default function FacultyPage() {
   const faculty = [
     {
-      name: "Mr. Rajat Tanwar",
-      dept: "Legal Reasoning & English",
-      qualification: "Legal Associate, ISRO",
-      bio: "15+ years of offline classroom teaching experience. Focuses on conceptual clarity in legal reasoning and precision in English through active classroom discussion. Known for breaking down complex legal passages and arguments into simple, test-ready logic.",
-      philosophy: "Law is best understood through reasoning, discussion, and practice, not passive watching.",
-      photo: "/faculty-1.jpg",
+      name: "Mr. B. Srinivas",
+      dept: "Quantitative Aptitude",
+      qualification: "Subject Expert",
+      experience: "25+ Years",
+      highlight: "Ex-Vice Principal, KV",
+      bio: "An expert in quantitative aptitude and reasoning, Mr. Srinivas brings over 25 years of dedicated teaching experience. Having served as Vice Principal at Kendriya Vidyalaya, he combines strong academic leadership with deep subject expertise.",
+      philosophy: "Math is logic in its purest form - master the logic, and the numbers will follow.",
+      photo: "/Mr. B. Srinivas.png",
     },
     {
-      name: "Mr. Quassain Raza Akram",
-      dept: "English",
-      qualification: "NUSRL Ranchi Alumni",
-      bio: "Strong foundation in English language and legal reasoning with extensive experience in classroom-based teaching. Emphasizes critical reading, logical structuring of arguments, and accuracy in language for competitive law exams.",
-      philosophy: "Clear thinking begins with clear language and disciplined reasoning.",
-      photo: "/faculty-2.jpg",
+      name: "Mr. Rajat Tanwar",
+      dept: "Legal Aptitude",
+      qualification: "Legal Associate",
+      experience: "15+ Years",
+      highlight: "ISRO",
+      bio: "An alumnus of NUSRL, Rajat currently serves as a Legal Associate with ISRO in Bangalore. He brings strong legal clarity and depth of understanding to his teaching, focusing on building conceptual strength in legal reasoning.",
+      philosophy: "Law is best understood through reasoning, discussion, and practice, not passive watching.",
+      photo: "/Mr. Rajat Tanwar.jpg",
     },
     {
       name: "Mr. Bharat Singh",
       dept: "Logical Reasoning",
-      qualification: "Government Counsel, Supreme Court of India",
-      bio: "Practicing advocate with hands-on experience in constitutional and statutory interpretation. Brings real courtroom logic into the classroom, helping students approach logical reasoning with precision, structure, and practical insight.",
+      qualification: "Govt. Counsel",
+      experience: "10+ Years",
+      highlight: "Supreme Court",
+      bio: "A practicing advocate with over 10 years of hands-on experience in litigation and case handling, Bharat currently appears before the Hon’ble Supreme Court as Government Counsel. He brings real courtroom thinking into the classroom.",
       philosophy: "Logic is not guesswork. It is disciplined thinking backed by clarity and consistency.",
-      photo: "/faculty-3.jpg",
+      photo: "/Mr. Bharat Singh.jpg",
     },
     {
       name: "Mr. Ahsan Ahmad",
       dept: "G.K. & Current Affairs",
-      qualification: "Subject Matter Expert – General Studies",
-      bio: "Specializes in building strong conceptual understanding of static G.K. and current affairs with clear context and relevance. Focuses on connecting news, history, and governance to help students retain and apply information effectively in exams.",
+      qualification: "Subject Matter Expert",
+      experience: "8+ Years",
+      highlight: "General Studies",
+      bio: "Specializing in static GK and current affairs, Mr. Ahsan is known for turning information into understanding. With a sharp focus on context and relevance, he goes beyond headlines to connect news with history and governance.",
       philosophy: "Awareness is not about memorizing facts, but understanding their impact.",
-      photo: "/faculty-4.jpg",
+      photo: "/Mr. Ahsan Ahmad.jpg",
     },
-  ]
+    {
+      name: "Mr. Quasain Akram",
+      dept: "English Comprehension",
+      qualification: "Alumnus",
+      experience: "7+ Years",
+      highlight: "NUSRL Ranchi",
+      bio: "Mr. Akram, an alumnus of NUSRL, focuses on building sharp critical reading skills, structured thinking, and precision in language. His approach enables students to break down complex passages and construct clear arguments.",
+      philosophy: "Clear thinking begins with clear language and disciplined reasoning.",
+      photo: "/Mr. Quassain Akram.jpg",
+    },
+  ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
       <Navbar />
-      <main className="flex-grow">
-        <section className="bg-gradient-to-br from-slate-900 to-indigo-900 text-white py-24">
+      <main className="flex-grow pt-20">
+
+        {/* Simple & Sober Hero Section */}
+        <section className="bg-blue-900 text-white py-24 mb-16">
           <div className="container mx-auto px-6 text-center">
-            <span className="inline-block px-4 py-2 bg-orange-600 rounded-full text-sm font-bold uppercase tracking-wider mb-6">
-              Our Mentors
-            </span>
-            <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-tight">
-              Meet the Minds Behind <br />
-              <span className="text-orange-400">Offline Excellence</span>
+            <h1 className="text-4xl md:text-6xl font-serif mb-6 leading-tight">
+              Learn from the <span className="text-orange-400 italic">Academic Veterans</span>
             </h1>
-            <p className="text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-              NLU & IIM alumni who believe in the power of face-to-face mentorship over screen-based instruction
+            <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+              Our faculty consists of practicing advocates and veteran educators who believe in the unmatched power of offline mentorship.
             </p>
           </div>
         </section>
 
-        <section className="py-24 container mx-auto px-6 bg-white">
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <h2 className="text-4xl font-serif text-slate-900 mb-6">Why Our Faculty Chooses Offline Teaching</h2>
-            <p className="text-xl text-slate-600 leading-relaxed">
-              Every member of our team transitioned from online teaching to offline coaching because they witnessed
-              firsthand how in-person interaction transforms learning outcomes. They're not just instructors - they're
-              mentors who know each student by name.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {faculty.map((member, idx) => (
-              <Card
-                key={idx}
-                className="overflow-hidden group border-2 border-slate-100 hover:border-orange-200 transition-all rounded-3xl shadow-lg hover:shadow-2xl"
-              >
-                <div className="grid md:grid-cols-5 gap-6">
-                  <div className="md:col-span-2">
-                    <div className="aspect-[3/4] bg-slate-100">
-                      <img
-                        src={member.photo || "/placeholder.svg"}
-                        alt={member.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                  <CardContent className="md:col-span-3 p-8">
-                    <h3 className="text-2xl font-bold mb-2 text-slate-900">{member.name}</h3>
-                    <div className="text-orange-600 font-bold text-sm mb-1 uppercase tracking-wider">{member.dept}</div>
-                    <div className="text-indigo-600 font-semibold text-sm mb-6">{member.qualification}</div>
-                    <p className="text-slate-600 text-base mb-6 leading-relaxed">{member.bio}</p>
-                    <div className="bg-orange-50 p-4 rounded-xl border-l-4 border-orange-600">
-                      <p className="text-sm font-semibold text-slate-700 italic">"{member.philosophy}"</p>
-                    </div>
-                  </CardContent>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="py-24 bg-gradient-to-br from-indigo-50 to-orange-50">
+        {/* Why Our Faculty Section */}
+        <section className="py-16 bg-white border-b border-t border-slate-200">
           <div className="container mx-auto px-6">
-            <div className="max-w-5xl mx-auto bg-white p-12 md:p-16 rounded-[3rem] shadow-2xl border-2 border-slate-100">
-              <h2 className="text-4xl font-serif mb-8 text-center text-slate-900">
-                Faculty Masterclass - Live Teaching Session
-              </h2>
-              <div className="aspect-video bg-slate-900 rounded-3xl overflow-hidden relative">
-                <iframe
-                  src="https://www.youtube.com/embed/zCdiR764gKQ"
-                  title="Faculty teaching in offline classroom"
-                  className="w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+            <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-6">
+                  Beyond Instruction: <br />
+                  <span className="text-blue-900">The Power of Presence</span>
+                </h2>
+                <p className="text-slate-600 mb-8 leading-relaxed">
+                  Every member of our team transitioned from high-scale online teaching to focused offline coaching. They witnessed firsthand how in-person interaction transforms silent screens into vibrant centers of learning.
+                </p>
+                <div className="space-y-3">
+                  {[
+                    "Mentors who know every student by name",
+                    "Instant feedback during critical practice hours",
+                    "Peer learning environment that drives healthy competition",
+                    "1:1 strategy sessions for exam temperament"
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-3 text-slate-700">
+                      <CheckCircle2 className="w-5 h-5 text-blue-900 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <p className="text-center text-slate-600 mt-8 text-lg">
-                Watch how our faculty conducts interactive offline sessions that online platforms can't replicate
-              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                  <div className="text-3xl font-black text-blue-900 mb-1">25+</div>
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                  <div className="text-3xl font-black text-blue-900 mb-1">MAX 20</div>
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Students/Batch</div>
+                </div>
+                <div className="col-span-2 bg-blue-900 p-6 rounded-xl text-center text-white">
+                  <Users2 className="w-8 h-8 mx-auto mb-2 opacity-80" />
+                  <div className="text-xl font-bold mb-1">Direct Access</div>
+                  <div className="text-sm text-white/80">To NLU & IIM Alumni</div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* Faculty Showcase - Clean Cards with Original Aspect Ratios */}
+        <section className="py-20 bg-slate-50">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-4">Expertise That Delivers Results</h2>
+              <div className="w-16 h-1 bg-blue-900 mx-auto rounded-full" />
+            </div>
+
+            <div className="max-w-4xl mx-auto space-y-12">
+              {faculty.map((member, idx) => (
+                <Card
+                  key={idx}
+                  className="group overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all duration-300 bg-white rounded-2xl"
+                >
+                  <CardContent className="p-0">
+                    <div className="flex flex-col md:flex-row">
+
+                      {/* Photo Section - Standardized Size/Crop */}
+                      <div className="w-full md:w-2/5 p-6 flex justify-center items-start">
+                        <div className="relative w-full max-w-[220px] aspect-[4/5] overflow-hidden rounded-xl shadow-sm border border-slate-200 bg-slate-100">
+                          <img
+                            src={member.photo}
+                            alt={member.name}
+                            className="absolute inset-0 w-full h-full object-cover object-top"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Info Section */}
+                      <div className="w-full md:w-3/5 p-8 md:p-10 flex flex-col justify-center">
+                        <div className="mb-6">
+                          <h3 className="text-3xl font-bold text-slate-900 mb-2 font-serif">
+                            {member.name}
+                          </h3>
+                          <div className="text-slate-600 font-medium text-sm mb-4">
+                            <span>Faculty | {member.dept}</span>
+                          </div>
+                          <p className="text-slate-600 leading-relaxed text-sm md:text-base">
+                            {member.bio}
+                          </p>
+                        </div>
+
+                        {/* Philosophy Quote - Interactive Callout Box */}
+                        <div className="mt-8">
+                          <div className="relative bg-slate-50 group-hover:bg-blue-50/50 rounded-xl p-5 border border-slate-100 group-hover:border-blue-100 transition-colors duration-300">
+                            <Quote className="w-8 h-8 text-blue-900/10 absolute -top-3 -left-2 transform rotate-180" />
+                            <p className="text-sm font-medium italic text-slate-700 leading-relaxed relative z-10">
+                              "{member.philosophy}"
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA - Clean Blue Theme */}
+        <section className="py-20 bg-blue-900 text-white">
+          <div className="container mx-auto px-6 text-center max-w-3xl">
+            <h2 className="text-3xl md:text-5xl font-serif mb-8 leading-tight">
+              Your Journey to NLU or IIM <br />
+              <span className="text-orange-400">Starts with the Right Mentor</span>
+            </h2>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/book-trial">
+                <Button size="lg" className="bg-orange-500 text-white hover:bg-black px-8 h-14 text-lg rounded-full font-bold shadow-sm transition-colors border-none">
+                  Book a Free Trial Session
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button size="lg" className="bg-orange-500 text-white hover:bg-black px-8 h-14 text-lg rounded-full font-medium transition-colors border-none">
+                  Speak to a Counselor
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+
       </main>
       <Footer />
     </div>
   )
 }
+

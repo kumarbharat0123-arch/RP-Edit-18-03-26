@@ -23,9 +23,8 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        scrolled ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-100" : "bg-transparent"
-      }`}
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-100" : "bg-transparent"
+        }`}
     >
       <div className="container mx-auto px-6">
         <div className="flex justify-between items-center h-20">
@@ -36,17 +35,17 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav with Consolidated Dropdowns */}
-          <div className="hidden lg:flex items-center space-x-10">
+          <div className="hidden lg:flex items-center space-x-4">
             <Link
               href="/"
-              className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
+              className="text-xs font-bold text-slate-900 border-2 border-slate-900 rounded-full h-10 px-6 flex items-center hover:bg-slate-900 hover:text-white transition-all tracking-wide bg-transparent"
               onClick={scrollToTop}
             >
               Home
             </Link>
 
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 outline-none transition-colors group">
+              <DropdownMenuTrigger className="flex items-center gap-1.5 text-xs font-bold text-slate-900 border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide bg-transparent group">
                 Programs
                 <ChevronDown className="h-4 w-4 group-data-[state=open]:rotate-180 transition-transform duration-300" />
               </DropdownMenuTrigger>
@@ -92,7 +91,7 @@ export function Navbar() {
             </DropdownMenu>
 
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 outline-none transition-colors group">
+              <DropdownMenuTrigger className="flex items-center gap-1.5 text-xs font-bold text-slate-900 border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide bg-transparent group">
                 Resources
                 <ChevronDown className="h-4 w-4 group-data-[state=open]:rotate-180 transition-transform duration-300" />
               </DropdownMenuTrigger>
@@ -101,7 +100,7 @@ export function Navbar() {
                   { name: "Our Faculty", href: "/faculty" },
                   { name: "Success Stories", href: "/results" },
                   { name: "Campus Gallery", href: "/gallery" },
-                  { name: "Blog & Tips", href: "/blog" },
+                  { name: "Blogs", href: "/blog" },
                   { name: "Compare Batches", href: "/compare-batches" },
                   { name: "Class Schedule", href: "/schedule" },
                   { name: "About Us", href: "/about" },
@@ -120,25 +119,23 @@ export function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Glowing Motion to Free Trial Button */}
-            <div className="flex items-center space-x-4">
-              <Link href="/book-trial" className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-indigo-600 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-1000 animate-pulse"></div>
-                <Button
-                  variant="ghost"
-                  className="relative h-10 px-5 rounded-full text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 transition-all font-bold text-xs tracking-wide"
-                >
-                  <Sparkles className="h-3.5 w-3.5 mr-2 text-orange-500" />
-                  FREE TRIAL
-                </Button>
-              </Link>
+            <Link href="/contact">
+              <Button
+                variant="outline"
+                className="h-10 px-5 rounded-full border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white transition-all font-bold text-xs tracking-wide bg-transparent"
+              >
+                Contact Us
+              </Button>
+            </Link>
 
-              <Link href="/contact">
-                <Button className="h-11 px-7 rounded-full bg-indigo-600 hover:bg-orange-500 text-white shadow-xl shadow-indigo-200 transition-all duration-300 font-bold text-sm tracking-tight">
-                  Contact Us
-                </Button>
-              </Link>
-            </div>
+            <Link href="/book-trial" className="relative group">
+              <Button
+                className="relative h-10 px-7 rounded-full bg-orange-600 hover:bg-slate-900 text-white transition-all duration-300 font-bold text-xs tracking-wide shadow-lg shadow-orange-100 border-none flex items-center justify-center gap-2"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>FREE TRIAL</span>
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Toggle */}
@@ -223,7 +220,7 @@ export function Navbar() {
                 { name: "Our Faculty", href: "/faculty" },
                 { name: "Success Stories", href: "/results" },
                 { name: "Campus Gallery", href: "/gallery" },
-                { name: "Blog & Tips", href: "/blog" },
+                { name: "Blogs", href: "/blog" },
                 { name: "Compare Batches", href: "/compare-batches" },
                 { name: "Class Schedule", href: "/schedule" },
                 { name: "About Us", href: "/about" },
@@ -243,20 +240,20 @@ export function Navbar() {
 
             <div className="h-px bg-slate-100 my-2" />
 
-            <div className="px-2 space-y-3 pt-2">
-              <Link href="/book-trial" className="block" onClick={() => setIsOpen(false)}>
-                <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full py-6 text-base flex items-center justify-center gap-2 shadow-lg shadow-indigo-200">
-                  <Sparkles className="h-5 w-5 text-orange-300" />
-                  BOOK FREE TRIAL
-                </Button>
-              </Link>
-
+            <div className="px-2 space-y-4 pt-4">
               <Link href="/contact" className="block" onClick={() => setIsOpen(false)}>
                 <Button
                   variant="outline"
-                  className="w-full border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white font-bold rounded-full py-6 text-base bg-transparent"
+                  className="w-full border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold rounded-full py-6 text-base bg-transparent"
                 >
                   Contact Us
+                </Button>
+              </Link>
+
+              <Link href="/book-trial" className="block" onClick={() => setIsOpen(false)}>
+                <Button className="w-full bg-orange-600 hover:bg-slate-900 text-white font-bold rounded-full py-6 text-base flex items-center justify-center gap-2 shadow-lg shadow-orange-100 border-none transition-all duration-300">
+                  <Sparkles className="h-5 w-5" />
+                  <span>BOOK FREE TRIAL</span>
                 </Button>
               </Link>
             </div>
