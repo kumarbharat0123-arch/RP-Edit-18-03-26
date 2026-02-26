@@ -6,7 +6,7 @@ import { GraduationCap, BarChart, Users, Star } from "lucide-react"
 
 export default function IpmatPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen relative top-20">
       <Navbar />
       <main className="flex-grow">
         <section className="bg-gradient-to-br from-indigo-900 to-purple-900 text-white py-20">

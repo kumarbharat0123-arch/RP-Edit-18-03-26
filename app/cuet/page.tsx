@@ -13,7 +13,7 @@ export default function CUETPage() {
   ]
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen relative top-20">
       <Navbar />
       <main className="flex-grow">
         <section className="bg-gradient-to-r from-teal-900 to-teal-800 text-white py-24">

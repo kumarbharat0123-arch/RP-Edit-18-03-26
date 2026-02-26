@@ -30,7 +30,7 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+      className={`fixed top-0 w-full bg-white/95 z-50 transition-all  shadow-md duration-500 ${
         scrolled
           ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-100"
           : "bg-transparent"

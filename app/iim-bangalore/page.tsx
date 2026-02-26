@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 
 export default function IIMBangalorePage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen relative top-20">
       <Navbar />
       <main className="flex-grow">
         <section className="bg-indigo-950 text-white py-24">
