@@ -162,7 +162,7 @@ export default function GenericTrialBooking() {
                     </div>
                     <div>
                       <div className="text-slate-900 font-bold text-lg leading-tight">
-                        1200+ Students
+                        120+ Students
                       </div>
                       <div className="text-slate-500 text-sm">
                         Successfully registered for trials this month
