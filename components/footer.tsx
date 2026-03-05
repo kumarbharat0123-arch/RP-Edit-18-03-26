@@ -33,7 +33,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="flex flex-col items-center space-y-6 text-center">
             <Link href="/" className="inline-block">
-              <Logo size="default" showTagline={true} />
+              <Logo />
             </Link>
             <p className="text-sm leading-relaxed text-slate-500 max-w-xs text-center">
               Bengaluru's premier offline coaching institute for CLAT, IPMAT,

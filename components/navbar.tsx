@@ -30,17 +30,16 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full bg-white/95 z-50 transition-all  shadow-md duration-500 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-100"
-          : "bg-transparent"
-      }`}
+      className={`fixed top-0 w-full bg-white/95 z-50 transition-all  shadow-md duration-500 ${scrolled
+        ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-100"
+        : "bg-transparent"
+        }`}
     >
       <div className="container mx-auto px-6">
         <div className="flex justify-between items-center h-20">
           <Link href="/" className="group" onClick={scrollToTop}>
             <div className="group-hover:scale-105 transition-transform duration-500">
-              <Logo size="default" showTagline={false} />
+              <Logo />
             </div>
           </Link>
 
