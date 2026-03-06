@@ -193,6 +193,33 @@ export default function CLATPage() {
             </div>
           </div>
 
+          {/* Batch Programs Section */}
+          <div className="py-12 md:py-16">
+            <h3 className="text-4xl md:text-5xl font-serif text-slate-900 mb-14 text-center">Our CLAT Batches</h3>
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {[
+                { title: "3 Month Crash", icon: Clock, desc: "Intensive preparation for the upcoming CLT 2027 exam, focusing on high-weightage topics and strategy." },
+                { title: "1 Year Program", icon: Target, desc: "Comprehensive coverage of the entire CLAT syllabus with regular mock tests and doubt sessions for 2027 aspirants." },
+                { title: "2 Year Foundation", icon: BookOpen, desc: "Designed for Class 11 students to build a strong base in reasoning and legal concepts for CLAT 2027." },
+              ].map((batch, idx) => (
+                <div key={idx} className="bg-white rounded-[2.5rem] p-10 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group">
+                  <div className="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-600 transition-colors duration-300">
+                    <batch.icon className="w-8 h-8 text-indigo-600 group-hover:text-white transition-colors duration-300" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">{batch.title}</h3>
+                  <p className="text-slate-500 leading-relaxed mb-8 flex-grow">
+                    {batch.desc}
+                  </p>
+                  <Link href="/book-trial" className="w-full">
+                    <Button className="w-full rounded-full bg-green-600 text-white hover:bg-black h-12 font-bold transition-colors duration-300 border-none">
+                      Explore Batch
+                    </Button>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Row 4: Campus Galleries (Pinterest Style) */}
           <div className="py-12 md:py-16">
             <h3 className="text-4xl md:text-5xl font-serif text-slate-900 mb-14 text-center">Campus Galleries</h3>

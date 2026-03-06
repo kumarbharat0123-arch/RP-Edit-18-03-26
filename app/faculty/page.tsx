@@ -45,7 +45,7 @@ export default function FacultyPage() {
       highlight: "General Studies",
       bio: "Specializing in static GK and current affairs, Mr. Ahsan is known for turning information into understanding. With a sharp focus on context and relevance, he goes beyond headlines to connect news with history and governance.",
       philosophy: "Awareness is not about memorizing facts, but understanding their impact.",
-      photo: "/Mr. Ahsan Ahmad.jpg",
+      photo: "/Person.png",
     },
     {
       name: "Mr. Quasain Akram",

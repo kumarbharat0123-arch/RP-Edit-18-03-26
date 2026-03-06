@@ -5,7 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, Sparkles } from "lucide-react";
+import {
+  Menu, X, ChevronDown, Sparkles, Scale, Landmark, Building2,
+  GraduationCap, BookOpen, Trophy, Users, Image as ImageIcon,
+  PenTool, GitCompare, Calendar, Info, CreditCard
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,87 +57,102 @@ export function Navbar() {
               Home
             </Link>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide group ${["/clat", "/ailet", "/ipmat", "/cuet", "/ipmat-cuet-christ", "/iim-bangalore"].includes(pathname) ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+            <div className="relative group">
+              <button
+                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide ${["/clat", "/ailet", "/ipmat", "/cuet", "/ipmat-cuet-christ", "/iim-bangalore"].includes(pathname) ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
               >
                 Programs
-                <ChevronDown className="h-4 w-4 group-data-[state=open]:rotate-180 transition-transform duration-300" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-72 p-4 rounded-2xl border-slate-100 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="grid gap-1">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-4 mb-2">
-                    Law Entrance
-                  </p>
-                  {[
-                    { name: "CLAT Prep", href: "/clat" },
-                    { name: "AILET (NLU Delhi)", href: "/ailet" },
-                  ].map((item) => (
-                    <DropdownMenuItem key={item.href} asChild>
-                      <Link
-                        href={item.href}
-                        className={`cursor-pointer py-2.5 px-4 rounded-xl hover:bg-indigo-50 hover:text-indigo-700 transition-all font-medium ${pathname === item.href ? "bg-indigo-50 text-indigo-700 font-bold" : ""}`}
-                      >
-                        {item.name}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                  <div className="h-px bg-slate-100 my-2 mx-4" />
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-4 mb-2">
-                    Management & Commerce
-                  </p>
-                  {[
-                    { name: "IPMAT Indore/Rohtak", href: "/ipmat" },
-                    { name: "CUET Commerce", href: "/cuet" },
-                    {
-                      name: "Integrated (CUET+Christ)",
-                      href: "/ipmat-cuet-christ",
-                    },
-                    { name: "IIM Bangalore Program", href: "/iim-bangalore" },
-                  ].map((item) => (
-                    <DropdownMenuItem key={item.href} asChild>
-                      <Link
-                        href={item.href}
-                        className={`cursor-pointer py-2.5 px-4 rounded-xl hover:bg-indigo-50 hover:text-indigo-700 transition-all font-medium ${pathname === item.href ? "bg-indigo-50 text-indigo-700 font-bold" : ""}`}
-                      >
-                        {item.name}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                <ChevronDown className="h-4 w-4 group-hover:rotate-180 transition-transform duration-300" />
+              </button>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide group ${["/faculty", "/results", "/gallery", "/blog", "/compare-batches", "/schedule", "/about", "/pricing"].includes(pathname) ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+              <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out translate-y-2 group-hover:translate-y-0 z-50">
+                <div className="w-[520px] bg-white rounded-[1.5rem] p-7 border border-slate-100 shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-4">
+                        Law Entrance
+                      </p>
+                      <div className="flex flex-col gap-1.5">
+                        {[
+                          { name: "CLAT Prep", href: "/clat", icon: Scale },
+                          { name: "AILET (NLU Delhi)", href: "/ailet", icon: Landmark },
+                        ].map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                          >
+                            <item.icon className="h-4 w-4" />
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-4">
+                        Management & Commerce
+                      </p>
+                      <div className="flex flex-col gap-1.5">
+                        {[
+                          { name: "IPMAT Indore/Rohtak", href: "/ipmat", icon: Building2 },
+                          { name: "CUET Commerce", href: "/cuet", icon: GraduationCap },
+                          {
+                            name: "Integrated (CUET+Christ)",
+                            href: "/ipmat-cuet-christ",
+                            icon: BookOpen
+                          },
+                          { name: "IIM Bangalore Program", href: "/iim-bangalore", icon: Trophy },
+                        ].map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                          >
+                            <item.icon className="h-4 w-4" />
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative group">
+              <button
+                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide ${["/faculty", "/results", "/gallery", "/blog", "/compare-batches", "/schedule", "/about", "/pricing"].includes(pathname) ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
               >
                 Resources
-                <ChevronDown className="h-4 w-4 group-data-[state=open]:rotate-180 transition-transform duration-300" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 p-3 rounded-2xl border-slate-100 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-300">
-                {[
-                  { name: "Our Faculty", href: "/faculty" },
-                  { name: "Success Stories", href: "/results" },
-                  { name: "Campus Gallery", href: "/gallery" },
-                  { name: "Blogs", href: "/blog" },
-                  { name: "Compare Batches", href: "/compare-batches" },
-                  { name: "Class Schedule", href: "/schedule" },
-                  { name: "About Us", href: "/about" },
-                  { name: "Fee Structure", href: "/pricing" },
-                  // { name: "Contact", href: "/contact" },
-                ].map((item) => (
-                  <DropdownMenuItem key={item.href} asChild>
-                    <Link
-                      href={item.href}
-                      className={`cursor-pointer py-2.5 px-4 rounded-xl hover:bg-indigo-50 hover:text-indigo-700 transition-all font-medium mb-1 last:mb-0 ${pathname === item.href ? "bg-indigo-50 text-indigo-700 font-bold" : ""}`}
-                    >
-                      {item.name}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                <ChevronDown className="h-4 w-4 group-hover:rotate-180 transition-transform duration-300" />
+              </button>
+
+              <div className="absolute top-full -left-1/4 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out translate-y-2 group-hover:translate-y-0 z-50">
+                <div className="w-[420px] bg-white rounded-[1.5rem] p-7 border border-slate-100 shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                    {[
+                      { name: "Our Faculty", href: "/faculty", icon: Users },
+                      { name: "Success Stories", href: "/results", icon: Trophy },
+                      { name: "Campus Gallery", href: "/gallery", icon: ImageIcon },
+                      { name: "Blogs", href: "/blog", icon: PenTool },
+                      { name: "Compare Batches", href: "/compare-batches", icon: GitCompare },
+                      { name: "Class Schedule", href: "/schedule", icon: Calendar },
+                      { name: "About Us", href: "/about", icon: Info },
+                      { name: "Fee Structure", href: "/pricing", icon: CreditCard },
+                    ].map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                      >
+                        <item.icon className="h-4 w-4 text-slate-400 group-hover:text-indigo-500 transition-colors" />
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <Link href="/contact">
               <Button

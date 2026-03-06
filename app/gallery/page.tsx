@@ -19,7 +19,7 @@ export default function GalleryPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto mb-24 items-start pb-12">
             {/* Column 1 */}
             <div className="flex flex-col gap-6">
-              {[1, 4, 7].map(i => (
+              {[1, 7].map(i => (
                 <div key={i} className="rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 border border-slate-100">
                   <img src={`/RP${i}.jpg`} alt={`ResultPrep Campus Gallery ${i}`} className="w-full h-auto object-cover" />
                 </div>
@@ -28,7 +28,7 @@ export default function GalleryPage() {
 
             {/* Column 2 (Moved Upwards) */}
             <div className="flex flex-col gap-6 md:-mt-16">
-              {[2, 5, 8, 10].map(i => (
+              {[5].map(i => (
                 <div key={i} className="rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 border border-slate-100">
                   <img src={`/RP${i}.jpg`} alt={`ResultPrep Campus Gallery ${i}`} className="w-full h-auto object-cover" />
                 </div>
@@ -37,7 +37,7 @@ export default function GalleryPage() {
 
             {/* Column 3 */}
             <div className="flex flex-col gap-6">
-              {[3, 6, 9].map(i => (
+              {[9].map(i => (
                 <div key={i} className="rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 border border-slate-100">
                   <img src={`/RP${i}.jpg`} alt={`ResultPrep Campus Gallery ${i}`} className="w-full h-auto object-cover" />
                 </div>

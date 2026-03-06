@@ -378,7 +378,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="mentors" className="py-24 bg-slate-900 text-white overflow-hidden relative scroll-mt-20">
+        <section id="mentors" className="py-24 bg-indigo-950 text-white overflow-hidden relative scroll-mt-20">
           <div className="container mx-auto px-6 relative z-10">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif mb-6 leading-tight">Guided by Academic Veterans</h2>
@@ -393,7 +393,7 @@ export default function HomePage() {
                 { id: 1, name: "Mr. B. Srinivas", role: "Faculty • Quantitative Aptitude", photo: "/Mr. B. Srinivas.png" },
                 { id: 2, name: "Mr. Rajat Tanwar", role: "Faculty • Legal Aptitude", photo: "/Mr. Rajat Tanwar.jpg" },
                 { id: 3, name: "Mr. Bharat Singh", role: "Faculty • Legal & Logical Reasoning", photo: "/Mr. Bharat Singh.jpg" },
-                { id: 4, name: "Mr. Ahsan Ahmad", role: "Faculty • G.K & Current Affairs", photo: "/Mr. Ahsan Ahmad.jpg" },
+                { id: 4, name: "Mr. Ahsan Ahmad", role: "Faculty • G.K & Current Affairs", photo: "/Person.png" },
                 { id: 5, name: "Mr. Quasain Akram", role: "Faculty • English Comprehension", photo: "/Mr. Quassain Akram.jpg" },
               ].map((faculty) => (
                 <div key={faculty.id} className="group space-y-4">
