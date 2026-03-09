@@ -34,14 +34,20 @@ export default function SchedulePage() {
               </p>
             </div>
 
-            <div className="w-full md:w-2/5 animate-in fade-in slide-in-from-right-8 duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 group aspect-[4/3]">
-                <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-                <img
-                  src="/Classroom 2.jpg"
-                  alt="ResultPrep Classroom Study Session"
-                  className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
-                />
+            <div className="w-full md:w-2/5 animate-in fade-in slide-in-from-right-8 duration-1000 flex items-center justify-center md:justify-end">
+              <div className="relative w-72 md:w-80 lg:w-96 aspect-square group group-hover:-translate-x-4 transition-transform duration-700 ease-out py-8 md:py-0">
+                {/* Floating Dynamic Color Panel behind image */}
+                <div className="absolute top-0 -left-6 w-full h-full bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-fuchsia-500/20 rounded-[3rem] -z-10 group-hover:rotate-6 group-hover:shadow-[0_0_50px_rgba(99,102,241,0.3)] transition-all duration-700" />
+
+                {/* Main Image Container - Absolute Square */}
+                <div className="w-full h-full rounded-[3rem] overflow-hidden shadow-2xl border-[8px] border-slate-900 relative">
+                  <img
+                    src="/Classroom 2.jpg"
+                    alt="ResultPrep Classroom Study Session"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-indigo-900/10 mix-blend-overlay group-hover:bg-transparent transition-colors duration-500" />
+                </div>
               </div>
             </div>
           </div>

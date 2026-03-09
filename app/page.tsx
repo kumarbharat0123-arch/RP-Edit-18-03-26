@@ -16,12 +16,23 @@ export default function HomePage() {
       <main className="flex-grow">
         <section className="relative pt-32 pb-24 overflow-hidden bg-gradient-to-br from-orange-50 via-white to-indigo-50">
           <div className="container mx-auto px-6 relative z-10">
+            {/* Centered, attractive admissions badge */}
+            <div className="flex justify-center mb-12">
+              <div className="inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 via-red-500 to-rose-500 text-white shadow-xl shadow-orange-500/20 border border-white/20 sm:w-auto">
+                <span className="flex h-2.5 w-2.5 rounded-full bg-white animate-pulse shadow-[0_0_10px_rgba(255,255,255,1)] shrink-0" />
+                <span className="font-bold tracking-wide text-sm md:text-base">
+                  Offline Classroom Coaching • Admissions Open 2026-27
+                </span>
+                <Link href="/book-trial">
+                  <span className="hidden sm:inline-block ml-3 bg-white/20 hover:bg-white hover:text-orange-600 transition-colors duration-300 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-sm shadow-sm cursor-pointer border border-white/30">
+                    Enroll Now
+                  </span>
+                </Link>
+              </div>
+            </div>
+
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 text-orange-700 text-sm font-bold mb-8 animate-fade-in">
-                  <span className="flex h-2 w-2 rounded-full bg-orange-600 animate-pulse" />
-                  Offline Classroom Coaching • Admissions Open 2025-26
-                </div>
                 <h1 className="text-5xl md:text-7xl font-serif text-slate-900 mb-8 tracking-tight leading-[1]">
                   Focus-First <br />
                   <span className="text-orange-600">Offline Coaching</span> <br />
@@ -183,43 +194,79 @@ export default function HomePage() {
                     title: "Zero Distractions",
                     desc: "No social media, no tabs, no notifications. A classroom environment designed for deep focus and maximum retention.",
                     advantage: "100% Focused Environment",
+                    colorTheme: "blue",
+                    bgHover: "hover:bg-blue-50/50",
+                    borderHover: "hover:border-blue-300",
+                    iconColor: "text-blue-600",
+                    iconBg: "group-hover:bg-blue-600 group-hover:text-white",
+                    titleColor: "group-hover:text-blue-600",
+                    tagBg: "bg-blue-100/80 border-blue-200 text-blue-700",
+                    dotColor: "bg-blue-500",
+                    shadow: "hover:shadow-blue-900/10",
                   },
                   {
                     icon: "🤝",
                     title: "Peer Learning",
                     desc: "Learn from batchmates, participate in live discussions, and build healthy competitive spirit that drives excellence.",
                     advantage: "Collaborative Dynamics",
+                    colorTheme: "green",
+                    bgHover: "hover:bg-emerald-50/50",
+                    borderHover: "hover:border-emerald-300",
+                    iconColor: "text-emerald-600",
+                    iconBg: "group-hover:bg-emerald-600 group-hover:text-white",
+                    titleColor: "group-hover:text-emerald-600",
+                    tagBg: "bg-emerald-100/80 border-emerald-200 text-emerald-700",
+                    dotColor: "bg-emerald-500",
+                    shadow: "hover:shadow-emerald-900/10",
                   },
                   {
                     icon: "⏱️",
                     title: "Structured Discipline",
                     desc: "Fixed schedules and mandatory attendance build exam temperament and essential time management skills.",
                     advantage: "Enforced Accountability",
+                    colorTheme: "purple",
+                    bgHover: "hover:bg-purple-50/50",
+                    borderHover: "hover:border-purple-300",
+                    iconColor: "text-purple-600",
+                    iconBg: "group-hover:bg-purple-600 group-hover:text-white",
+                    titleColor: "group-hover:text-purple-600",
+                    tagBg: "bg-purple-100/80 border-purple-200 text-purple-700",
+                    dotColor: "bg-purple-500",
+                    shadow: "hover:shadow-purple-900/10",
                   },
                   {
                     icon: "👨‍🏫",
                     title: "Live Faculty Interaction",
                     desc: "Raise your hand and get instant answers. No waiting in chat queues or struggling alone with complex concepts.",
                     advantage: "Immediate Clarification",
+                    colorTheme: "orange",
+                    bgHover: "hover:bg-amber-50/50",
+                    borderHover: "hover:border-amber-300",
+                    iconColor: "text-orange-600",
+                    iconBg: "group-hover:bg-orange-600 group-hover:text-white",
+                    titleColor: "group-hover:text-orange-600",
+                    tagBg: "bg-orange-100/80 border-orange-200 text-orange-700",
+                    dotColor: "bg-orange-500",
+                    shadow: "hover:shadow-orange-900/10",
                   },
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:border-orange-200 transition-all duration-500 hover:shadow-2xl hover:bg-white hover:-translate-y-1"
+                    className={`group bg-slate-50 p-8 rounded-[2rem] border-2 border-slate-100 transition-all duration-500 hover:shadow-2xl ${item.bgHover} ${item.borderHover} hover:-translate-y-2 cursor-pointer ${item.shadow}`}
                   >
                     <div className="flex items-start gap-6">
-                      <div className="text-4xl bg-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-500 border border-slate-50">
+                      <div className={`text-4xl bg-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-500 border border-slate-100 ${item.iconBg}`}>
                         {item.icon}
                       </div>
                       <div className="flex-1">
-                        <h3 className="text-2xl font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors">
+                        <h3 className={`text-2xl font-bold text-slate-900 mb-2 transition-colors duration-300 ${item.titleColor}`}>
                           {item.title}
                         </h3>
-                        <p className="text-slate-600 leading-relaxed mb-6 text-base group-hover:text-slate-700 transition-colors">
+                        <p className="text-slate-600 leading-relaxed mb-6 text-base group-hover:text-slate-800 transition-colors">
                           {item.desc}
                         </p>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/50 border border-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider">
-                          <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+                        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold uppercase tracking-wider shadow-sm transition-colors ${item.tagBg}`}>
+                          <span className={`w-2 h-2 rounded-full animate-pulse ${item.dotColor}`} />
                           Offline Wins: {item.advantage}
                         </div>
                       </div>
@@ -280,19 +327,19 @@ export default function HomePage() {
                     </div>
 
                     {/* Overlapping Image Area (40%) */}
-                    <div className="w-full lg:w-2/5 h-80 lg:h-full relative overflow-visible flex items-center justify-center lg:justify-end pr-0 lg:pr-12 lg:pb-12 bg-slate-800 lg:bg-transparent">
-                      <div className="relative w-4/5 lg:w-[115%] h-[105%] lg:h-[110%] lg:-mr-12 group-hover:-translate-x-4 transition-transform duration-700 ease-out">
-                        {/* Floating Glass Panel behind image */}
-                        <div className="absolute -top-10 -left-10 w-full h-full bg-orange-600/10 rounded-[3rem] -z-10 group-hover:rotate-3 transition-transform duration-700" />
+                    <div className="w-full lg:w-2/5 relative overflow-visible flex items-center justify-center lg:justify-end pr-0 lg:pr-12 bg-slate-800 lg:bg-transparent">
+                      <div className="relative w-72 lg:w-96 aspect-square lg:-mr-12 group-hover:-translate-x-4 transition-transform duration-700 ease-out py-8 lg:py-0">
+                        {/* Floating Dynamic Color Panel behind image */}
+                        <div className="absolute top-0 -left-6 w-full h-full bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-fuchsia-500/20 rounded-[3rem] -z-10 group-hover:rotate-6 group-hover:shadow-[0_0_50px_rgba(99,102,241,0.3)] transition-all duration-700" />
 
-                        {/* Main Image Container */}
-                        <div className="w-full h-full rounded-[3rem] overflow-hidden shadow-2xl border-[12px] border-slate-900 relative">
+                        {/* Main Image Container - Absolute Square */}
+                        <div className="w-full h-full rounded-[3rem] overflow-hidden shadow-2xl border-[8px] border-slate-900 relative">
                           <img
                             src="/Classroom 2.jpg"
                             alt="Modern classroom environment"
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute inset-0 bg-orange-600/20 mix-blend-overlay" />
+                          <div className="absolute inset-0 bg-indigo-900/10 mix-blend-overlay group-hover:bg-transparent transition-colors duration-500" />
 
                           {/* Interactive "Focus" Badge */}
                           <div className="absolute top-6 right-6 bg-slate-900/90 backdrop-blur-sm px-5 py-3 rounded-2xl shadow-lg border border-white/10 animate-pulse">

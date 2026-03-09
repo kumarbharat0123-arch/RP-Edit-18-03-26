@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/navbar"
+﻿import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { CheckCircle2, BookOpen, Clock, Target, FileQuestion, Shapes, Milestone, BrainCircuit, Globe2 } from "lucide-react"
@@ -22,48 +22,69 @@ export default function AiletPage() {
 
       <main className="flex-grow pt-24 pb-20">
         {/* HERO SECTION */}
-        <section className="container mx-auto px-6 max-w-6xl mb-16 text-center">
-          <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-sm font-semibold tracking-wide uppercase">
-            Your Gateway to NLU Delhi
+        <section className="container mx-auto px-6 max-w-6xl mb-16 px-6 relative z-10">
+          <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+            {/* Left Content Area (60%) */}
+            <div className="w-full md:w-3/5 text-center md:text-left">
+              <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-sm font-semibold tracking-wide uppercase">
+                Your Gateway to NLU Delhi
+              </div>
+              <h1 className="text-5xl md:text-7xl font-serif text-slate-900 mb-6 tracking-tight leading-tight">
+                All India Law <br className="hidden md:block" /> Entrance Test (AILET)
+              </h1>
+              <p className="text-xl text-slate-500 max-w-2xl font-light leading-relaxed">
+                AILET is a specialized entrance exam conducted exclusively for admission to NLU Delhi, known for its unique pattern and emphasis on clinical reasoning.
+              </p>
+            </div>
+
+            {/* Right: Premium Image Area (40%) */}
+            <div className="w-full md:w-2/5 flex items-center justify-center relative overflow-visible">
+              <div className="relative w-72 md:w-80 lg:w-96 aspect-square group group-hover:-translate-y-4 transition-transform duration-700 ease-out">
+                {/* Floating Dynamic Color Panel behind image */}
+                <div className="absolute top-0 -left-6 w-full h-full bg-gradient-to-br from-indigo-500/20 via-blue-500/20 to-indigo-600/20 rounded-[3rem] -z-10 group-hover:rotate-6 group-hover:shadow-[0_0_50px_rgba(79,70,229,0.3)] transition-all duration-700" />
+
+                {/* Main Image Container - Absolute Square */}
+                <div className="w-full h-full rounded-[3rem] overflow-hidden shadow-2xl border-[8px] border-white relative">
+                  <img
+                    src="/NLU DELHI BEST.webp"
+                    alt="NLU Delhi Campus"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-indigo-900/10 mix-blend-overlay group-hover:bg-transparent transition-colors duration-500" />
+                </div>
+
+                {/* Interactive "NLU Delhi" Badge */}
+                <div className="absolute -bottom-6 -right-6 bg-white/90 backdrop-blur-sm px-6 py-3 rounded-2xl shadow-xl border border-indigo-50 transform-gpu group-hover:-translate-x-2 transition-transform duration-700">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
+                    <span className="text-sm font-bold text-slate-900 tracking-tight uppercase">Best in Delhi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <h1 className="text-5xl md:text-7xl font-serif text-slate-900 mb-6 tracking-tight">
-            All India Law <br /> Entrance Test (AILET)
-          </h1>
-          <p className="text-xl text-slate-500 max-w-2xl mx-auto font-light leading-relaxed">
-            AILET is a specialized entrance exam conducted exclusively for admission to NLU Delhi, known for its unique pattern and emphasis on clinical reasoning.
-          </p>
         </section>
 
         {/* TILE LAYOUT */}
         <section className="container mx-auto px-6 max-w-6xl space-y-8">
 
-          {/* Row 1: What is AILET? & NLU Delhi Image */}
-          <div className="flex flex-col md:flex-row gap-8">
-            <div className="flex-1 bg-white rounded-[2.5rem] p-10 md:p-14 border border-slate-200 shadow-sm flex flex-col justify-center">
-              <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-6 text-center">What is AILET?</h2>
-              <div className="space-y-4 text-slate-600 leading-relaxed text-lg text-center font-light">
+          {/* Row 1: What is AILET? & Know Your Exam (Side by Side Blue) */}
+          <div className="flex flex-col lg:flex-row gap-8">
+            <div className="flex-1 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-[2.5rem] p-10 md:p-14 shadow-xl flex flex-col justify-center relative overflow-hidden group/tile">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover/tile:scale-150 transition-transform duration-700"></div>
+              <h2 className="text-3xl md:text-4xl font-serif mb-6 text-center relative z-10 text-indigo-100">What is AILET?</h2>
+              <div className="space-y-4 text-slate-300 leading-relaxed text-lg text-center font-light relative z-10">
                 <p>
                   The All India Law Entrance Test (AILET) is conducted by NLU Delhi for admission to its undergraduate and postgraduate programs.
                 </p>
                 <p>
-                  Unlike CLAT, AILET features a significantly different pattern with a heavier emphasis on advanced logical reasoning and analytical skills, requiring a highly specialized preparation strategy.
+                  Unlike CLAT, AILET features a significantly different pattern with a heavier emphasis on advanced logic, requiring a highly specialized preparation strategy.
                 </p>
               </div>
             </div>
 
-            <div className="flex-1 bg-white rounded-[2.5rem] p-10 md:p-14 border border-slate-200 shadow-sm flex items-center justify-center group overflow-hidden">
-              <img
-                src="/NLUD.jpg"
-                alt="NLU Delhi"
-                className="w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-          </div>
-
-          {/* Row 2: Know Your Exam & Exam Structure */}
-          <div className="flex flex-col md:flex-row gap-8">
-            <div className="flex-1 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-[2.5rem] p-10 shadow-xl flex flex-col justify-center relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700"></div>
+            <div className="flex-1 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-[2.5rem] p-10 shadow-xl flex flex-col justify-center relative overflow-hidden group/tile">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover/tile:scale-150 transition-transform duration-700"></div>
 
               <h3 className="text-3xl md:text-4xl font-serif mb-8 relative z-10 flex items-center justify-center gap-4 text-center">
                 <FileQuestion className="w-8 h-8 text-indigo-400" />
@@ -93,48 +114,41 @@ export default function AiletPage() {
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="flex-1 bg-white rounded-[2.5rem] p-10 border border-slate-200 shadow-xl shadow-slate-200/50 flex flex-col justify-center relative overflow-hidden">
-              <h3 className="text-3xl md:text-4xl font-serif text-slate-900 mb-8 flex items-center justify-center gap-4 relative z-10 text-center">
-                <Shapes className="w-8 h-8 text-indigo-500" />
-                Exam Structure
-              </h3>
-
-              <div className="space-y-4 relative z-10">
-                <div className="flex bg-slate-50 rounded-2xl p-5 border border-slate-100 hover:border-indigo-200 hover:shadow-md transition-all group">
-                  <div className="bg-indigo-100 rounded-xl p-3 mr-5 h-fit text-indigo-600 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
-                    <FileQuestion className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-lg mb-1">Passage-Based MCQs</h4>
-                    <p className="text-slate-500 text-sm leading-relaxed">Integrated reading and reasoning across 3 core sections without explicit legal knowledge testing.</p>
-                  </div>
-                </div>
-
-                <div className="flex bg-slate-50 rounded-2xl p-5 border border-slate-100 hover:border-blue-200 hover:shadow-md transition-all group">
-                  <div className="bg-blue-100 rounded-xl p-3 mr-5 h-fit text-blue-600 group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                    <BrainCircuit className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-lg mb-1">High Accuracy Required</h4>
-                    <p className="text-slate-500 text-sm leading-relaxed">Given the competitive nature and unique pattern, precision in logic is the deciding factor.</p>
-                  </div>
-                </div>
+          {/* Row 2: Exam Structure (Vibrant, Dynamic & Minimalistic) */}
+          <section className="w-full relative py-12 md:py-16">
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-blue-50 rounded-[3.5rem] -z-10"></div>
+            <div className="text-center mb-16 px-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black uppercase tracking-widest mb-6">
+                <Shapes className="w-4 h-4" /> The AILET Blueprint
               </div>
-
-              <div className="mt-8 pt-6 border-t border-slate-100 relative z-10 flex flex-col items-center text-center">
-                <h4 className="font-serif text-xl text-slate-800 mb-4 flex items-center justify-center gap-2">
-                  <Milestone className="w-5 h-5 text-emerald-500" /> Eligibility
-                </h4>
-                <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100 flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-3 w-full">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <p className="text-emerald-900 text-sm leading-relaxed">
-                    Passed 10+2 with min <strong className="font-black text-emerald-700">50%</strong> (Gen/OBC) or <strong className="font-black text-emerald-700">45%</strong> (SC/ST).
-                  </p>
+              <h3 className="text-4xl md:text-6xl font-serif text-slate-900 tracking-tight leading-tight">Exam Structure</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+              <div className="group relative p-10 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl shadow-indigo-100/30 hover:-translate-y-4 hover:shadow-2xl hover:shadow-indigo-200/40 transition-all duration-500 ease-out flex flex-col items-center text-center">
+                <div className="w-20 h-20 bg-indigo-50 rounded-3xl flex items-center justify-center text-indigo-600 mb-8 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500 shadow-lg shadow-indigo-100 group-hover:rotate-6">
+                  <FileQuestion className="w-10 h-10" />
                 </div>
+                <h4 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Integrated Reasoning</h4>
+                <p className="text-slate-500 leading-relaxed font-light">A seamless blend of reading and logic across core sections.</p>
+              </div>
+              <div className="group relative p-10 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl shadow-blue-100/30 hover:-translate-y-4 hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-500 ease-out flex flex-col items-center text-center">
+                <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 shadow-lg shadow-blue-100 group-hover:-rotate-6">
+                  <BrainCircuit className="w-10 h-10" />
+                </div>
+                <h4 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Clinical Analysis</h4>
+                <p className="text-slate-500 leading-relaxed font-light">Focus on high-level logical precision and analytical depth.</p>
+              </div>
+              <div className="group relative p-10 bg-white rounded-[2.5rem] border border-slate-100 shadow-xl shadow-indigo-100/30 hover:-translate-y-4 hover:shadow-2xl hover:shadow-indigo-200/40 transition-all duration-500 ease-out flex flex-col items-center text-center">
+                <div className="w-20 h-20 bg-indigo-50 rounded-3xl flex items-center justify-center text-indigo-600 mb-8 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500 shadow-lg shadow-indigo-100 group-hover:rotate-6">
+                  <Milestone className="w-10 h-10" />
+                </div>
+                <h4 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Eligibility</h4>
+                <p className="text-slate-500 leading-relaxed font-light">10+2 with <span className="font-black text-slate-800">50% min</span> (Gen/OBC) or <span className="font-black text-slate-800">45%</span> (SC/ST).</p>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* Row 3: Subject Weightage */}
           <div className="bg-white rounded-[2.5rem] p-10 md:p-14 border border-slate-200 shadow-sm">
@@ -201,9 +215,9 @@ export default function AiletPage() {
           {/* Row 5: Campus Galleries (Pinterest Style) */}
           <div className="py-12 md:py-16">
             <h3 className="text-4xl md:text-5xl font-serif text-slate-900 mb-14 text-center">Campus Galleries</h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-8 space-y-8 max-w-7xl mx-auto">
+            <div className="columns-1 sm:columns-2 md:columns-3 gap-6 space-y-6 max-w-6xl mx-auto">
               {nluDelhiImages.map((src, i) => (
-                <div key={i} className="break-inside-avoid hover:scale-[1.03] transition-all duration-300 flex items-center justify-center">
+                <div key={i} className="break-inside-avoid hover:scale-[1.02] transition-all duration-300 flex items-center justify-center">
                   <img src={src} alt={`NLU Delhi Campus ${i + 1}`} className="w-full h-auto object-contain mix-blend-multiply drop-shadow-sm hover:drop-shadow-xl" />
                 </div>
               ))}

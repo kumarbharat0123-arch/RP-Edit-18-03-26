@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import Image from "next/image"
 
 export function HomeStudentsSlider() {
     const students = [
@@ -37,8 +38,15 @@ export function HomeStudentsSlider() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 w-full max-w-4xl px-8 md:px-0">
                 {visibleStudents.map((student, idx) => (
                     <div key={currentIndex + idx} className="relative group rounded-3xl overflow-hidden aspect-[4/5] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 bg-slate-200 animate-in fade-in zoom-in-95 duration-500">
-                        <img src={student.img} alt={student.name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent p-6 flex flex-col justify-end pointer-events-none">
+                        <Image
+                            src={student.img}
+                            alt={student.name}
+                            fill
+                            priority={currentIndex === 0}
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 33vw"
+                            className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent p-6 flex flex-col justify-end pointer-events-none z-10">
                             <div className="text-white font-serif tracking-wide text-2xl mb-2 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">{student.name}</div>
                             <div className="flex items-center gap-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
                                 <span className={`text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md ${student.exam === 'CLAT' ? 'bg-orange-500' : 'bg-indigo-500'}`}>{student.exam}</span>

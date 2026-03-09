@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
-import { Award, Target, Heart, Users, TrendingUp, BookOpen, Star, ExternalLink } from "lucide-react"
+import { Award, Target, Heart, Users, TrendingUp, BookOpen, Star, ExternalLink, Linkedin, Mail } from "lucide-react"
 
 export default function AboutPage() {
   const googleReviews = [
@@ -159,6 +159,16 @@ export default function AboutPage() {
                     With Dedication, Team ResultPrep
                   </span>
                 </div>
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-6 mt-6 border-t border-slate-100">
+                  <a href="https://www.linkedin.com/in/bharatksn/" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[#0077b5] text-[#0077b5] bg-white hover:bg-black hover:border-black hover:text-white transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md">
+                    <Linkedin className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                    Connect on LinkedIn
+                  </a>
+                  <a href="mailto:bharatsinghlegal@gmail.com" className="group inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[#ea4335] text-[#ea4335] bg-white hover:bg-black hover:border-black hover:text-white transition-all duration-300 font-medium text-sm shadow-sm hover:shadow-md">
+                    <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                    Send an Email
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -167,45 +177,76 @@ export default function AboutPage() {
 
 
         {/* Achievements Timeline */}
-        <section className="py-24 bg-slate-900 text-white">
+        <section className="py-24 bg-slate-900 text-white overflow-hidden relative">
           <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-serif mb-16 text-center">Our Journey</h2>
-              <div className="space-y-12">
-                {[
-                  {
-                    year: "2023",
-                    title: "Founded in Bengaluru",
-                    desc: "Started with a single batch of 12 CLAT aspirants.",
-                  },
-                  {
-                    year: "2024",
-                    title: "First AIR Achievement",
-                    desc: "Our students secured All India Ranks in CLAT, AILET etc. marking our breakthrough.",
-                  },
-                  {
-                    year: "2025",
-                    title: "Expanded to IPMAT & Management",
-                    desc: "Launched specialized programs for IIM entrance preparation.",
-                  },
-                  {
-                    year: "2026",
-                    title: "250+ Selections",
-                    desc: "With a proven track record of success, ResultPrep consistently delivers results across top competitive exams.",
-                  },
-                ].map((milestone, i) => (
-                  <div key={i} className="flex gap-8 items-start">
-                    <div className="flex-shrink-0">
-                      <div className="w-20 h-20 rounded-2xl bg-orange-600 flex items-center justify-center font-bold text-xl">
-                        {milestone.year}
+            <div className="max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-16 items-center">
+                {/* Left: Timeline */}
+                <div className="relative z-10">
+                  <h2 className="text-4xl md:text-5xl font-serif mb-16">Our Journey</h2>
+                  <div className="space-y-12">
+                    {[
+                      {
+                        year: "2023",
+                        title: "Founded in Bengaluru",
+                        desc: "Started with a single batch of 12 CLAT aspirants.",
+                      },
+                      {
+                        year: "2024",
+                        title: "First AIR Achievement",
+                        desc: "Our students secured All India Ranks in CLAT, AILET etc. marking our breakthrough.",
+                      },
+                      {
+                        year: "2025",
+                        title: "Expanded to IPMAT & Management",
+                        desc: "Launched specialized programs for IIM entrance preparation.",
+                      },
+                      {
+                        year: "2026",
+                        title: "250+ Selections",
+                        desc: "With a proven track record of success, ResultPrep consistently delivers results across top competitive exams.",
+                      },
+                    ].map((milestone, i) => (
+                      <div key={i} className="flex gap-8 items-start group">
+                        <div className="flex-shrink-0">
+                          <div className="w-20 h-20 rounded-2xl bg-orange-600 flex items-center justify-center font-bold text-xl group-hover:scale-110 group-hover:bg-orange-500 transition-all duration-300">
+                            {milestone.year}
+                          </div>
+                        </div>
+                        <div className="pt-2">
+                          <h3 className="text-2xl font-serif mb-2 group-hover:text-orange-400 transition-colors">{milestone.title}</h3>
+                          <p className="text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors">{milestone.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: Rocket Image */}
+                <div className="hidden lg:flex justify-center items-center relative py-20">
+                  <div className="relative group perspective-1000">
+                    <div className="absolute inset-0 bg-blue-500/20 blur-[120px] rounded-full animate-pulse transition-all duration-700 group-hover:bg-indigo-500/40 group-hover:blur-[150px]" />
+                    <div className="relative z-10 transform-gpu transition-all duration-1000 ease-out 
+                                  group-hover:-translate-y-24 group-hover:scale-110 group-hover:rotate-2">
+                      <img
+                        src="/rocket.png"
+                        alt="Success Rocket"
+                        className="w-[400px] h-auto object-contain drop-shadow-[0_0_30px_rgba(249,115,22,0.4)] transition-all duration-700
+                                   group-hover:drop-shadow-[0_0_50px_rgba(249,115,22,0.8)]"
+                      />
+
+                      {/* Interactive Smoke/Exhaust Particles */}
+                      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-full h-32 flex justify-center items-center">
+                        <div className="w-24 h-24 bg-gradient-to-t from-orange-500/40 to-transparent blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-bounce" />
+                        <div className="absolute bottom-0 w-32 h-32 bg-indigo-500/20 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000 delay-150" />
                       </div>
                     </div>
-                    <div className="pt-2">
-                      <h3 className="text-2xl font-serif mb-2">{milestone.title}</h3>
-                      <p className="text-slate-400 leading-relaxed">{milestone.desc}</p>
-                    </div>
+
+                    {/* Background floating specs */}
+                    <div className="absolute top-0 right-0 w-4 h-4 bg-orange-500/30 rounded-full blur-sm animate-float opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute bottom-20 left-10 w-6 h-6 bg-indigo-500/20 rounded-full blur-md animate-float-delayed opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
-                ))}
+                </div>
               </div>
             </div>
           </div>
@@ -285,6 +326,6 @@ export default function AboutPage() {
         </section>
       </main>
       <Footer />
-    </div>
+    </div >
   )
 }

@@ -10,6 +10,7 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://resultprep.com"),
   title: "ResultPrep | Best CLAT, IPMAT & CUET Coaching in Bangalore",
   description:
     "Join ResultPrep for expert coaching in CLAT, AILET, IPMAT, and CUET. Top results in North Bangalore with expert faculty from NLUs and IIMs.",
