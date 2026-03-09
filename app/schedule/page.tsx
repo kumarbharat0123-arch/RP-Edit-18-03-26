@@ -1,238 +1,189 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { Clock, Calendar, BookOpen, Users, Video, FileText } from "lucide-react"
+import { Clock, Calendar, BookOpen, Users, Video, FileText, BarChart3, MessageSquare, BrainCircuit, SearchCheck } from "lucide-react"
 
 export default function SchedulePage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <Navbar />
-      <main className="flex-grow pt-32 pb-24">
-        <section className="bg-gradient-to-br from-orange-50 to-indigo-50 py-20">
-          <div className="container mx-auto px-6 text-center">
-            <h1 className="text-5xl md:text-6xl font-serif text-slate-900 mb-6">Class Schedule</h1>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Our structured timetable ensures comprehensive coverage of all topics with regular assessments
-            </p>
+      <main className="flex-grow">
+        {/* Classic Hero Section with Classroom Image */}
+        <section className="relative overflow-hidden bg-slate-900 pt-32 pb-24 md:pt-40 md:pb-32">
+          {/* Background image with overlay */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="/Classroom.png"
+              alt="ResultPrep Classroom"
+              className="w-full h-full object-cover object-center opacity-30 mix-blend-overlay"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900 to-slate-900"></div>
           </div>
-        </section>
 
-        {/* Weekly Schedule for CLAT */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-            <div className="max-w-5xl mx-auto">
-              <div className="mb-12">
-                <h2 className="text-4xl font-serif text-slate-900 mb-2">CLAT Long-Term Batch (Sample Week)</h2>
-                <p className="text-lg text-slate-600">Monday to Saturday • 3 hours daily</p>
+          <div className="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
+            <div className="w-full md:w-3/5 flex flex-col items-center md:items-start">
+              <div className="inline-block bg-orange-500/10 border border-orange-500/20 text-orange-400 px-4 py-1.5 rounded-full text-sm font-bold tracking-wide uppercase mb-6 backdrop-blur-sm">
+                Academic Timetable
               </div>
-
-              <div className="space-y-4">
-                {[
-                  {
-                    day: "Monday",
-                    slots: [
-                      { time: "4:00 PM - 5:30 PM", subject: "Legal Reasoning", icon: BookOpen, color: "orange" },
-                      { time: "5:30 PM - 7:00 PM", subject: "Logical Reasoning", icon: BookOpen, color: "indigo" },
-                    ],
-                  },
-                  {
-                    day: "Tuesday",
-                    slots: [
-                      { time: "4:00 PM - 5:30 PM", subject: "English Language", icon: BookOpen, color: "orange" },
-                      { time: "5:30 PM - 7:00 PM", subject: "Current Affairs", icon: FileText, color: "indigo" },
-                    ],
-                  },
-                  {
-                    day: "Wednesday",
-                    slots: [
-                      {
-                        time: "4:00 PM - 5:30 PM",
-                        subject: "Quantitative Techniques",
-                        icon: BookOpen,
-                        color: "orange",
-                      },
-                      {
-                        time: "5:30 PM - 7:00 PM",
-                        subject: "Legal Reasoning Practice",
-                        icon: BookOpen,
-                        color: "indigo",
-                      },
-                    ],
-                  },
-                  {
-                    day: "Thursday",
-                    slots: [
-                      { time: "4:00 PM - 5:30 PM", subject: "Logical Reasoning", icon: BookOpen, color: "orange" },
-                      { time: "5:30 PM - 7:00 PM", subject: "Mock Test Discussion", icon: Users, color: "indigo" },
-                    ],
-                  },
-                  {
-                    day: "Friday",
-                    slots: [
-                      { time: "4:00 PM - 5:30 PM", subject: "English Comprehension", icon: BookOpen, color: "orange" },
-                      {
-                        time: "5:30 PM - 7:00 PM",
-                        subject: "Current Affairs Weekly Digest",
-                        icon: FileText,
-                        color: "indigo",
-                      },
-                    ],
-                  },
-                  {
-                    day: "Saturday",
-                    slots: [
-                      {
-                        time: "10:00 AM - 12:30 PM",
-                        subject: "Full-Length Mock Test",
-                        icon: FileText,
-                        color: "orange",
-                      },
-                      { time: "2:00 PM - 4:00 PM", subject: "Doubt Clearing Session", icon: Users, color: "indigo" },
-                    ],
-                  },
-                  {
-                    day: "Sunday",
-                    slots: [
-                      { time: "Optional", subject: "Self-Study & Mock Analysis", icon: BookOpen, color: "slate" },
-                    ],
-                  },
-                ].map((daySchedule, i) => (
-                  <Card key={i} className="border-none shadow-lg rounded-2xl overflow-hidden">
-                    <CardContent className="p-6">
-                      <div className="flex flex-col md:flex-row md:items-center gap-6">
-                        <div className="w-32 flex-shrink-0">
-                          <div className="text-2xl font-bold text-slate-900">{daySchedule.day}</div>
-                        </div>
-                        <div className="flex-grow space-y-3">
-                          {daySchedule.slots.map((slot, j) => (
-                            <div
-                              key={j}
-                              className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors"
-                            >
-                              <div className="flex items-center gap-3 flex-shrink-0">
-                                <Clock className="w-5 h-5 text-slate-400" />
-                                <span className="font-semibold text-slate-700 text-sm">{slot.time}</span>
-                              </div>
-                              <div className="flex items-center gap-3 flex-grow">
-                                <div
-                                  className={`w-10 h-10 rounded-xl ${
-                                    slot.color === "orange"
-                                      ? "bg-orange-100"
-                                      : slot.color === "indigo"
-                                        ? "bg-indigo-100"
-                                        : "bg-slate-200"
-                                  } flex items-center justify-center flex-shrink-0`}
-                                >
-                                  <slot.icon
-                                    className={`w-5 h-5 ${
-                                      slot.color === "orange"
-                                        ? "text-orange-600"
-                                        : slot.color === "indigo"
-                                          ? "text-indigo-600"
-                                          : "text-slate-500"
-                                    }`}
-                                  />
-                                </div>
-                                <span className="font-medium text-slate-900">{slot.subject}</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* IPMAT Schedule */}
-        <section className="py-24 bg-slate-50">
-          <div className="container mx-auto px-6">
-            <div className="max-w-5xl mx-auto">
-              <div className="mb-12">
-                <h2 className="text-4xl font-serif text-slate-900 mb-2">IPMAT Batch (Sample Week)</h2>
-                <p className="text-lg text-slate-600">Monday to Saturday • Flexible evening slots</p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6">
-                {[
-                  { day: "Mon & Wed", focus: "Quantitative Aptitude", topics: "Algebra, Geometry, Number System" },
-                  { day: "Tue & Thu", focus: "Verbal Ability", topics: "Reading Comprehension, Grammar" },
-                  { day: "Friday", focus: "Logical Reasoning", topics: "Puzzles, Data Interpretation" },
-                  { day: "Saturday", focus: "Mock Tests & Discussion", topics: "Full-length tests + analysis" },
-                ].map((schedule, i) => (
-                  <Card key={i} className="border-none shadow-lg rounded-3xl">
-                    <CardContent className="p-8">
-                      <div className="flex items-center gap-3 mb-4">
-                        <Calendar className="w-6 h-6 text-indigo-600" />
-                        <h3 className="text-xl font-bold text-slate-900">{schedule.day}</h3>
-                      </div>
-                      <div className="space-y-3">
-                        <div>
-                          <span className="text-sm text-slate-500 uppercase tracking-wide">Focus Area</span>
-                          <p className="text-lg font-semibold text-indigo-600">{schedule.focus}</p>
-                        </div>
-                        <div>
-                          <span className="text-sm text-slate-500 uppercase tracking-wide">Topics Covered</span>
-                          <p className="text-slate-700">{schedule.topics}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Additional Features */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-serif text-slate-900 mb-12 text-center">Beyond Regular Classes</h2>
-              <div className="grid md:grid-cols-3 gap-8">
-                {[
-                  {
-                    icon: Video,
-                    title: "Recorded Lectures",
-                    desc: "Access all classes on our learning platform for revision",
-                  },
-                  {
-                    icon: Users,
-                    title: "Weekly Mentoring",
-                    desc: "One-on-one sessions with personal mentors every week",
-                  },
-                  {
-                    icon: FileText,
-                    title: "Daily Assignments",
-                    desc: "Practice questions and homework to reinforce concepts",
-                  },
-                ].map((feature, i) => (
-                  <Card key={i} className="border-none shadow-lg rounded-2xl text-center">
-                    <CardContent className="p-8">
-                      <div className="w-16 h-16 rounded-2xl bg-orange-100 mx-auto mb-6 flex items-center justify-center">
-                        <feature.icon className="w-8 h-8 text-orange-600" />
-                      </div>
-                      <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
-                      <p className="text-slate-600">{feature.desc}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Note */}
-        <section className="py-12 bg-orange-50">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center">
-              <p className="text-slate-700">
-                <strong>Note:</strong> This is a sample schedule. Actual timings may vary based on batch and student
-                preferences. Contact us for the latest timetable for your chosen program.
+              <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight">
+                Class <span className="text-orange-400 italic">Schedule</span>
+              </h1>
+              <p className="text-xl text-slate-300 max-w-2xl font-light leading-relaxed">
+                Our meticulously structured timetable ensures every minute is optimized for your success, from core concepts to intensive mock analysis.
               </p>
+            </div>
+
+            <div className="w-full md:w-2/5 animate-in fade-in slide-in-from-right-8 duration-1000">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 group aspect-[4/3]">
+                <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+                <img
+                  src="/Classroom 2.jpg"
+                  alt="ResultPrep Classroom Study Session"
+                  className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CLAT Schedule Section - Classic Rows and Columns Table */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-6">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-serif text-slate-900 mb-2">CLAT Long-Term Batch</h2>
+                <p className="text-slate-600 font-light text-sm italic">Complete weekly breakdown of sessions</p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-slate-200 shadow-xl">
+                <table className="w-full text-left border-collapse min-w-[800px]">
+                  <thead>
+                    <tr className="bg-slate-900 text-white">
+                      <th className="p-6 font-serif text-lg border-b border-slate-800 w-40">Day</th>
+                      <th className="p-6 font-serif text-lg border-b border-slate-800">Time Slot 1</th>
+                      <th className="p-6 font-serif text-lg border-b border-slate-800">Time Slot 2</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-800">
+                    {[
+                      { day: "Monday", s1: { time: "4:00 - 5:30 PM", sub: "Legal Reasoning", color: "bg-emerald-50 text-emerald-700 border-emerald-200" }, s2: { time: "5:30 - 7:00 PM", sub: "Logical Reasoning", color: "bg-amber-50 text-amber-700 border-amber-200" } },
+                      { day: "Tuesday", s1: { time: "4:00 - 5:30 PM", sub: "English Language", color: "bg-sky-50 text-sky-700 border-sky-200" }, s2: { time: "5:30 - 7:00 PM", sub: "Current Affairs", color: "bg-rose-50 text-rose-700 border-rose-200" } },
+                      { day: "Wednesday", s1: { time: "4:00 - 5:30 PM", sub: "Quantitative Techniques", color: "bg-indigo-50 text-indigo-700 border-indigo-200" }, s2: { time: "5:30 - 7:00 PM", sub: "Legal Reasoning", color: "bg-emerald-50 text-emerald-700 border-emerald-200" } },
+                      { day: "Thursday", s1: { time: "4:00 - 5:30 PM", sub: "Logical Reasoning", color: "bg-amber-50 text-amber-700 border-amber-200" }, s2: { time: "5:30 - 7:00 PM", sub: "Mock Test Analysis", color: "bg-slate-50 text-slate-700 border-slate-200" } },
+                      { day: "Friday", s1: { time: "4:00 - 5:30 PM", sub: "English Comprehension", color: "bg-sky-50 text-sky-700 border-sky-200" }, s2: { time: "5:30 - 7:00 PM", sub: "Weekly News Digest", color: "bg-rose-50 text-rose-700 border-rose-200" } },
+                      { day: "Saturday", s1: { time: "10:00 AM - 1:00 PM", sub: "Full-Length Mock", color: "bg-orange-50 text-orange-700 border-orange-200" }, s2: { time: "2:00 - 4:00 PM", sub: "Doubt Clearing", color: "bg-emerald-50 text-emerald-700 border-emerald-200" } },
+                    ].map((row, i) => (
+                      <tr key={i} className="group hover:bg-slate-50 transition-colors">
+                        <td className="p-6 bg-slate-50/50 font-medium text-lg border-r border-slate-100 group-hover:text-orange-600 transition-colors">{row.day}</td>
+                        <td className="p-5">
+                          <div className={`p-4 rounded-2xl border ${row.s1.color} shadow-sm group-hover:scale-[1.02] transition-transform font-sans`}>
+                            <div className="text-[10px] uppercase font-bold tracking-widest opacity-60 mb-2 flex items-center gap-2">
+                              <Clock className="w-3 h-3" /> {row.s1.time}
+                            </div>
+                            <div className="text-lg font-bold">{row.s1.sub}</div>
+                          </div>
+                        </td>
+                        <td className="p-5">
+                          <div className={`p-4 rounded-2xl border ${row.s2.color} shadow-sm group-hover:scale-[1.02] transition-transform font-sans`}>
+                            <div className="text-[10px] uppercase font-bold tracking-widest opacity-60 mb-2 flex items-center gap-2">
+                              <Clock className="w-3 h-3" /> {row.s2.time}
+                            </div>
+                            <div className="text-lg font-bold">{row.s2.sub}</div>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* IPMAT Schedule - Table Design */}
+        <section className="py-20 bg-slate-50 relative overflow-hidden">
+          <div className="container mx-auto px-6">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-serif text-slate-900 mb-2">IPMAT Batch Timetable</h2>
+                <p className="text-slate-600 font-light text-sm italic">Strategic scheduling designed for board exams & IIM preparation</p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-slate-200 shadow-xl bg-white">
+                <table className="w-full text-left border-collapse min-w-[800px] table-fixed">
+                  <thead>
+                    <tr className="bg-slate-900 text-white">
+                      <th className="p-6 font-serif text-lg border-b border-r border-slate-800 w-1/3 text-center">Days</th>
+                      <th className="p-6 font-serif text-lg border-b border-r border-slate-800 w-1/3 text-center">Subject Focus</th>
+                      <th className="p-6 font-serif text-lg border-b border-slate-800 w-1/3 text-center">Coverage</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-800 font-medium">
+                    {[
+                      { day: "Mon & Wed", sub: "Quantitative Aptitude", topics: "Higher Algebra & Geometry Mastery", color: "bg-amber-50 text-amber-700 border-amber-200", icon: BarChart3 },
+                      { day: "Tue & Thu", sub: "Verbal Ability", topics: "Critical Reasoning & Advance English", color: "bg-sky-50 text-sky-700 border-sky-200", icon: MessageSquare },
+                      { day: "Friday", sub: "Logical Reasoning", topics: "Complex Puzzles & Interpretation", color: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: BrainCircuit },
+                      { day: "Saturday", sub: "Strategic Evaluation", topics: "Mock Strategy & Paper Review", color: "bg-rose-50 text-rose-700 border-rose-200", icon: SearchCheck },
+                    ].map((row, i) => (
+                      <tr key={i} className="hover:bg-slate-50 transition-colors font-sans">
+                        <td className="p-6 font-medium text-lg text-center text-slate-900 border-r border-slate-100 bg-slate-50/30">{row.day}</td>
+                        <td className="p-4 border-r border-slate-100">
+                          <div className={`p-4 rounded-2xl border ${row.color} shadow-sm text-center flex flex-col items-center gap-2 group-hover:scale-[1.02] transition-transform`}>
+                            <row.icon className="w-5 h-5 opacity-40" />
+                            <div className="text-xl font-bold">{row.sub}</div>
+                          </div>
+                        </td>
+                        <td className="p-6 text-center bg-slate-50/10">
+                          <div className="px-5 py-3 rounded-xl bg-white border border-slate-200 italic text-slate-600 font-medium text-sm shadow-sm">
+                            {row.topics}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Advantage Section - Simplified Cards */}
+        <section className="py-24 bg-white">
+          <div className="container mx-auto px-6">
+            <div className="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+              {[
+                { icon: Video, title: "Class Recordings", desc: "Never miss a concept with access to HD recordings for revision anytime.", color: "text-orange-600 bg-orange-50 border-orange-100" },
+                { icon: Users, title: "1-on-1 Mentoring", desc: "Personalized mock strategy sessions to bridge performance gaps.", color: "text-indigo-600 bg-indigo-50 border-indigo-100" },
+                { icon: FileText, title: "Daily Practice", desc: "Targeted assignments for every session ensuring domain mastery.", color: "text-slate-700 bg-slate-50 border-slate-200" },
+              ].map((f, i) => (
+                <div key={i} className="group text-center p-8 rounded-[2.5rem] border border-slate-100 hover:shadow-2xl hover:border-orange-100 transition-all duration-300">
+                  <div className={`w-16 h-16 rounded-3xl mx-auto mb-6 flex items-center justify-center border ${f.color} transform group-hover:scale-110 transition-transform`}>
+                    <f.icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-serif text-slate-900 mb-4 font-bold">{f.title}</h3>
+                  <p className="text-slate-500 font-light text-sm leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Final Classic CTA Note - Streamlined */}
+        <section className="pb-20 pt-0">
+          <div className="container mx-auto px-6">
+            <div className="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 text-center text-white relative overflow-hidden shadow-2xl">
+              <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+              <div className="relative z-10 flex flex-col items-center">
+                <p className="text-orange-400 font-bold uppercase tracking-[0.2em] mb-6 text-[10px] italic">Important Timetable Note</p>
+                <p className="text-xl md:text-2xl font-serif font-light text-slate-200 max-w-3xl mx-auto leading-relaxed italic mb-10">
+                  "Our schedule is a living blueprint for excellence. Timings are thoughtfully customized to balance batch needs with maximum academic results."
+                </p>
+                <Link href="/contact" className="group relative px-10 py-4 bg-orange-600 hover:bg-black text-white rounded-full font-bold text-base transition-all hover:scale-105 shadow-xl shadow-orange-600/20 overflow-hidden">
+                  <span className="relative z-10">Get Custom Schedule</span>
+                  <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </Link>
+              </div>
             </div>
           </div>
         </section>

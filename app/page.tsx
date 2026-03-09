@@ -388,15 +388,14 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+            <div className="flex flex-wrap justify-center gap-6 md:gap-8">
               {[
                 { id: 1, name: "Mr. B. Srinivas", role: "Faculty • Quantitative Aptitude", photo: "/Mr. B. Srinivas.png" },
                 { id: 2, name: "Mr. Rajat Tanwar", role: "Faculty • Legal Aptitude", photo: "/Mr. Rajat Tanwar.jpg" },
                 { id: 3, name: "Mr. Bharat Singh", role: "Faculty • Legal & Logical Reasoning", photo: "/Mr. Bharat Singh.jpg" },
-                { id: 4, name: "Mr. Ahsan Ahmad", role: "Faculty • G.K & Current Affairs", photo: "/Person.png" },
                 { id: 5, name: "Mr. Quasain Akram", role: "Faculty • English Comprehension", photo: "/Mr. Quassain Akram.jpg" },
               ].map((faculty) => (
-                <div key={faculty.id} className="group space-y-4">
+                <div key={faculty.id} className="group space-y-4 w-full max-w-[160px] md:max-w-[220px]">
                   <div className="aspect-[3/4] bg-slate-800 rounded-2xl overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700">
                     <img
                       src={faculty.photo}

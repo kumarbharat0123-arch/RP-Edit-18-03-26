@@ -23,7 +23,7 @@ export default function FacultyPage() {
       qualification: "Legal Associate",
       experience: "15+ Years",
       highlight: "ISRO",
-      bio: "An alumnus of NUSRL, Rajat currently serves as a Legal Associate with ISRO in Bangalore. He brings strong legal clarity and depth of understanding to his teaching, focusing on building conceptual strength in legal reasoning.",
+      bio: "An alumnus of NUSRL, Rajat currently serves as a Legal Associate and brings over 5 years of experience, along with strong legal clarity and depth of understanding, to his teaching. He focuses on building strong conceptual foundations in legal reasoning.",
       philosophy: "Law is best understood through reasoning, discussion, and practice, not passive watching.",
       photo: "/Mr. Rajat Tanwar.jpg",
     },

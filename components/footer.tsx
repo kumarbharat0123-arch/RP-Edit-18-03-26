@@ -56,28 +56,28 @@ export function Footer() {
               <Link
                 href="https://www.instagram.com/resultprep_law"
                 target="_blank"
-                className="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-500 hover:bg-pink-500 hover:text-white transition-all duration-300 shadow-sm"
+                className="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 shadow-sm group/social"
               >
                 <Instagram className="h-5 w-5" />
               </Link>
               <Link
                 href="https://www.facebook.com/resultprepblr"
                 target="_blank"
-                className="w-10 h-10 rounded-full bg-blue-600/10 flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 shadow-sm"
+                className="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 shadow-sm group/social"
               >
                 <Facebook className="h-5 w-5" />
               </Link>
               <Link
                 href="https://www.linkedin.com/company/resultprep"
                 target="_blank"
-                className="w-10 h-10 rounded-full bg-blue-700/10 flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all duration-300 shadow-sm"
+                className="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 shadow-sm group/social"
               >
                 <Linkedin className="h-5 w-5" />
               </Link>
               <Link
                 href="https://www.youtube.com/@Resultprepblr"
                 target="_blank"
-                className="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 shadow-sm"
+                className="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white hover:bg-orange-600 hover:border-orange-600 transition-all duration-300 shadow-sm group/social"
               >
                 <Youtube className="h-5 w-5" />
               </Link>

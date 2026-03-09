@@ -30,6 +30,7 @@ import {
   Network
 } from "lucide-react"
 import Link from "next/link"
+import InstagramFeed from "@/components/instagram-feed"
 
 const cuetUniversitiesLogos = [
   "/Delhi University.jpeg",
@@ -85,18 +86,7 @@ export default function CuetCommercePage() {
             Crack CUET UG and secure admission in top universities like Delhi University, BHU, JNU, Jamia and other leading central universities.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-            <Link href="#syllabus">
-              <Button size="lg" className="h-14 px-8 rounded-full bg-indigo-950 text-white hover:bg-black transition-all shadow-md font-bold text-base border-none">
-                Download Syllabus
-              </Button>
-            </Link>
-            <Link href="/book-trial">
-              <Button size="lg" className="h-14 px-8 rounded-full bg-green-600 text-white hover:bg-black transition-all shadow-md font-bold text-base border-none">
-                Start Preparation
-              </Button>
-            </Link>
-          </div>
+
         </section>
 
         {/* PAGE CONTENT */}
@@ -127,16 +117,16 @@ export default function CuetCommercePage() {
 
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 {[
-                  { icon: Building2, label: "Conducting Body", value: "NTA" },
-                  { icon: Monitor, label: "Exam Mode", value: "Computer Based" },
-                  { icon: Clock, label: "Frequency", value: "Once a year" },
-                  { icon: Target, label: "Max Subjects", value: "Up to 5 subjects" },
-                  { icon: Timer, label: "Duration", value: "60 mins per paper" },
-                  { icon: Milestone, label: "Exam Window", value: "May every year" },
+                  { icon: Building2, label: "Conducting Body", value: "NTA", borderClass: "border-indigo-500/30", hoverBorder: "hover:border-indigo-500/60", bgClass: "bg-indigo-500/15", textClass: "text-indigo-400" },
+                  { icon: Monitor, label: "Exam Mode", value: "Computer Based", borderClass: "border-sky-500/30", hoverBorder: "hover:border-sky-500/60", bgClass: "bg-sky-500/15", textClass: "text-sky-400" },
+                  { icon: Clock, label: "Frequency", value: "Once a year", borderClass: "border-emerald-500/30", hoverBorder: "hover:border-emerald-500/60", bgClass: "bg-emerald-500/15", textClass: "text-emerald-400" },
+                  { icon: Target, label: "Max Subjects", value: "Up to 5 subjects", borderClass: "border-amber-500/30", hoverBorder: "hover:border-amber-500/60", bgClass: "bg-amber-500/15", textClass: "text-amber-400" },
+                  { icon: Timer, label: "Duration", value: "60 mins per paper", borderClass: "border-rose-500/30", hoverBorder: "hover:border-rose-500/60", bgClass: "bg-rose-500/15", textClass: "text-rose-400" },
+                  { icon: Milestone, label: "Exam Window", value: "May every year", borderClass: "border-purple-500/30", hoverBorder: "hover:border-purple-500/60", bgClass: "bg-purple-500/15", text: "text-purple-400" },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-slate-800/50 border border-indigo-500/20 rounded-2xl p-4 flex flex-col items-center text-center gap-3 hover:bg-slate-800 transition-colors">
-                    <div className="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center">
-                      <stat.icon className="w-5 h-5 text-indigo-400" />
+                  <div key={i} className={`bg-slate-800/50 border ${stat.borderClass} ${stat.hoverBorder} rounded-2xl p-4 flex flex-col items-center text-center gap-3 hover:bg-slate-800 transition-colors`}>
+                    <div className={`w-10 h-10 rounded-full ${stat.bgClass} flex items-center justify-center`}>
+                      <stat.icon className={`w-5 h-5 ${stat.textClass || stat.text}`} />
                     </div>
                     <div>
                       <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">{stat.label}</div>
@@ -311,17 +301,36 @@ export default function CuetCommercePage() {
           {/* 9. Top Universities Accepting CUET Score */}
           <div className="py-16">
             <h3 className="text-3xl md:text-4xl font-serif text-slate-900 mb-14 text-center tracking-tight italic">Top Universities Accepting CUET Score</h3>
-            <div className="columns-2 sm:columns-3 md:columns-4 gap-8 space-y-8 max-w-6xl mx-auto">
-              {cuetUniversitiesLogos.map((src, i) => (
-                <div key={i} className="break-inside-avoid hover:scale-[1.03] transition-all duration-300 flex items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
-                  <img
-                    src={src}
-                    alt={`CUET University ${i + 1}`}
-                    className="w-full h-auto object-contain mix-blend-multiply max-h-32"
-                  />
-                  {/* Note: since specific names were provided, we could map them to alt text too. Using generic alt for now till images are confirmed. */}
-                </div>
-              ))}
+            <div className="max-w-6xl mx-auto columns-1 md:columns-3 gap-8">
+              <ul className="space-y-4">
+                {[
+                  "University of Delhi",
+                  "Banaras Hindu University",
+                  "Jamia Millia Islamia",
+                  "Aligarh Muslim University",
+                  "Babasaheb Bhimrao Ambedkar University",
+                  "Jawaharlal Nehru University",
+                  "University of Hyderabad",
+                  "Central University of Rajasthan",
+                  "Central University of Punjab",
+                  "Central University of Haryana",
+                  "Central University of South Bihar",
+                  "Central University of Jammu",
+                  "Central University of Kerala",
+                  "Central University of Karnataka",
+                  "Central University of Tamil Nadu",
+                  "Central University of Jharkhand",
+                  "Central University of Gujarat",
+                  "Central University of Andhra Pradesh",
+                  "Central University of Himachal Pradesh",
+                  "Central University of Odisha"
+                ].map((uni, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-slate-700 bg-white p-4 rounded-xl shadow-sm border border-slate-100 break-inside-avoid mb-4">
+                    <CheckCircle2 className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+                    <span className="font-medium">{uni}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
             <p className="text-center text-slate-500 font-medium text-sm mt-8">And 100+ other Central, State, Deemed and Private Universities.</p>
           </div>
@@ -355,9 +364,9 @@ export default function CuetCommercePage() {
                 { step: "Step 3", title: "Mock Practice", desc: "Practice topic-wise mock tests and previous year questions to familiarize with CBT mode." },
                 { step: "Step 4", title: "Speed & Accuracy", desc: "Improve speed and accuracy through timed full-length mock practice." },
               ].map((item, idx) => (
-                <div key={idx} className="relative p-6 border border-white/10 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <div className="text-5xl font-black text-white/5 absolute -top-4 right-4">{idx + 1}</div>
-                  <div className="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-3">{item.step}</div>
+                <div key={idx} className="relative p-6 border border-white/10 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border-l-2 hover:border-l-red-500">
+                  <div className="text-5xl font-black text-red-500/20 absolute -top-4 right-4 transition-colors group-hover:text-red-500/40">{idx + 1}</div>
+                  <div className="text-xs font-bold text-red-400 uppercase tracking-widest mb-3">{item.step}</div>
                   <h4 className="text-lg font-bold text-white mb-3">{item.title}</h4>
                   <p className="text-sm font-medium text-slate-300 leading-relaxed">{item.desc}</p>
                 </div>
@@ -366,35 +375,44 @@ export default function CuetCommercePage() {
           </div>
 
           {/* 11. Final CTA Section */}
-          <div className="bg-gradient-to-r from-indigo-600 to-blue-700 rounded-3xl p-12 md:p-16 shadow-lg flex flex-col items-center text-center relative overflow-hidden group mt-16">
+          <div className="bg-gradient-to-r from-indigo-600 to-blue-700 rounded-3xl p-8 md:p-10 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden group mt-16 max-w-6xl mx-auto border border-blue-400/30">
             <div className="absolute -right-20 -top-20 opacity-30 blur-3xl pointer-events-none">
-              <div className="w-96 h-96 bg-blue-400 rounded-full"></div>
+              <div className="w-64 h-64 bg-blue-400 rounded-full"></div>
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-serif text-white mb-6 relative z-10 italic">
-              Start Your CUET Commerce Preparation Today
-            </h2>
-            <p className="text-sm text-indigo-50 mb-10 relative z-10 max-w-xl mx-auto font-medium leading-relaxed tracking-wide">
-              Structured preparation, expert mentorship and mock tests to help you secure admission in top universities.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 relative z-10">
-              <Link href="#syllabus">
-                <Button size="lg" className="h-16 px-10 rounded-full bg-indigo-950 text-white hover:bg-black transition-all shadow-xl font-bold text-lg border-none hover:-translate-y-1">
-                  Download CUET Syllabus
-                </Button>
-              </Link>
+            <div className="relative z-10 text-center md:text-left flex-1 max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-serif text-white mb-2 italic">
+                Start Your CUET Commerce Preparation Today
+              </h2>
+              <p className="text-sm text-indigo-50 font-medium leading-relaxed tracking-wide">
+                Structured preparation, expert mentorship, and mock tests to secure admission in top universities.
+              </p>
+            </div>
+
+            <div className="relative z-10 shrink-0">
               <Link href="/book-trial">
-                <Button size="lg" className="h-16 px-10 rounded-full bg-green-500 text-white hover:bg-green-400 transition-all shadow-xl font-bold text-lg border-none hover:-translate-y-1">
-                  Join CUET Coaching
+                <Button size="lg" className="h-14 px-8 rounded-full bg-green-500 text-black hover:bg-green-400 transition-all shadow-xl font-bold text-base border-none hover:-translate-y-1">
+                  Book a Free Trial Session
                 </Button>
               </Link>
             </div>
           </div>
 
+          {/* Instagram Feed Section */}
+          <div className="mt-16">
+            <InstagramFeed
+              widgetId="69a05efdbd655bf2914860ee8409039b"
+              username="resultprep_cuet"
+              profileUrl="https://www.instagram.com/resultprep_cuet/"
+              description="Stay updated with news, exam strategies, and life at ResultPrep."
+              hideGrid={true}
+            />
+          </div>
+
         </section>
       </main>
       <Footer />
-    </div>
+    </div >
   )
 }
 

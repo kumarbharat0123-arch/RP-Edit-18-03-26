@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import Link from "next/link"
 
 export default function IIMBangalorePage() {
   return (
@@ -31,13 +32,20 @@ export default function IIMBangalorePage() {
                   <span>Business Awareness Sessions</span>
                 </div>
               </div>
-              <Button size="lg" className="bg-white text-indigo-900 font-bold hover:bg-indigo-50">
-                Book Counseling
-              </Button>
+              <Link href="/contact">
+                <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white px-10 h-14 text-lg rounded-full transition-all shadow-xl hover:-translate-y-1 hover:shadow-emerald-900/20 duration-300 font-bold border-none">
+                  Enquire Now
+                </Button>
+              </Link>
             </div>
             <div className="relative group">
-              <div className="bg-indigo-800/20 aspect-video rounded-3xl overflow-hidden border border-indigo-700/50 flex items-center justify-center">
-                <span className="text-indigo-400 font-medium">IIM-B Campus Insight Video</span>
+              <div className="relative aspect-video rounded-3xl overflow-hidden border border-indigo-700/50 shadow-2xl group-hover:scale-[1.02] transition-transform duration-500">
+                <img
+                  src="/Girl Student.png"
+                  alt="IIM Bangalore Aspirant"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/40 via-transparent to-transparent" />
               </div>
               <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl text-indigo-950">
                 <div className="text-4xl font-bold">95%+</div>
