@@ -337,7 +337,9 @@ export default function CuetCommercePage() {
 
           {/* CAMPUS GALLERY SECTION */}
           <div className="py-16">
-            <h3 className="text-4xl md:text-5xl font-serif text-slate-900 mb-14 text-center tracking-tight italic">CUET Campus Galleries</h3>
+            <h3 className="text-4xl md:text-5xl font-serif text-slate-900 mb-14 text-center tracking-tight italic">
+              CUET Campus Galleries
+            </h3>
             <div className="columns-1 sm:columns-2 md:columns-3 gap-8 space-y-8 max-w-7xl mx-auto">
               {cuetCampusImages.map((src, i) => (
                 <div key={i} className="break-inside-avoid hover:scale-[1.03] transition-all duration-300 flex items-center justify-center">

@@ -51,7 +51,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center space-x-4">
             <Link
               href="/"
-              className={`text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 flex items-center hover:bg-slate-900 hover:text-white transition-all tracking-wide ${pathname === "/" ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+              className={`text-xs font-bold border-2 border-orange-600 rounded-full h-10 px-6 flex items-center hover:bg-orange-600 hover:text-white transition-all tracking-wide ${pathname === "/" ? "bg-indigo-600 text-white" : "text-indigo-600 bg-transparent"}`}
               onClick={scrollToTop}
             >
               Home
@@ -59,7 +59,7 @@ export function Navbar() {
 
             <div className="relative group">
               <button
-                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide ${["/clat", "/ailet", "/ipmat", "/cuet", "/ipmat-cuet-christ", "/iim-bangalore"].includes(pathname) ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-orange-600 rounded-full h-10 px-6 hover:bg-orange-600 hover:text-white outline-none transition-all tracking-wide ${["/clat", "/ailet", "/ipmat", "/cuet", "/ipmat-cuet-christ", "/iim-bangalore"].includes(pathname) ? "bg-indigo-600 text-white" : "text-indigo-600 bg-transparent"}`}
               >
                 Programs
                 <ChevronDown className="h-4 w-4 group-hover:rotate-180 transition-transform duration-300" />
@@ -77,7 +77,7 @@ export function Navbar() {
                           Law Entrance
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-col gap-1.5 pl-3 border-l-2 border-indigo-500/30 ml-[26px]">
                         {[
                           { name: "CLAT Prep", href: "/clat", icon: Scale },
                           { name: "AILET (NLU Delhi)", href: "/ailet", icon: Landmark },
@@ -85,7 +85,7 @@ export function Navbar() {
                           <Link
                             key={item.href}
                             href={item.href}
-                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium relative before:absolute before:-left-[15px] before:top-1/2 before:w-3 before:h-[2px] before:bg-indigo-500/30 w-full ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
                           >
                             <item.icon className="h-4 w-4" />
                             {item.name}
@@ -102,7 +102,7 @@ export function Navbar() {
                           Management & Commerce
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-col gap-1.5 pl-3 border-l-2 border-indigo-500/30 ml-[26px]">
                         {[
                           { name: "IPMAT Indore/Rohtak", href: "/ipmat", icon: Building2 },
                           { name: "CUET Commerce", href: "/cuet", icon: GraduationCap },
@@ -116,7 +116,7 @@ export function Navbar() {
                           <Link
                             key={item.href}
                             href={item.href}
-                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium relative before:absolute before:-left-[15px] before:top-1/2 before:w-3 before:h-[2px] before:bg-indigo-500/30 w-full ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
                           >
                             <item.icon className="h-4 w-4" />
                             {item.name}
@@ -131,34 +131,69 @@ export function Navbar() {
 
             <div className="relative group">
               <button
-                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-slate-900 rounded-full h-10 px-6 hover:bg-slate-900 hover:text-white outline-none transition-all tracking-wide ${["/faculty", "/results", "/gallery", "/blog", "/compare-batches", "/schedule", "/about", "/pricing"].includes(pathname) ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+                className={`flex items-center gap-1.5 text-xs font-bold border-2 border-orange-600 rounded-full h-10 px-6 hover:bg-orange-600 hover:text-white outline-none transition-all tracking-wide ${["/faculty", "/results", "/gallery", "/blog", "/compare-batches", "/schedule", "/about", "/pricing"].includes(pathname) ? "bg-indigo-600 text-white" : "text-indigo-600 bg-transparent"}`}
               >
                 Resources
                 <ChevronDown className="h-4 w-4 group-hover:rotate-180 transition-transform duration-300" />
               </button>
 
               <div className="absolute top-full -left-1/4 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out translate-y-2 group-hover:translate-y-0 z-50">
-                <div className="w-[420px] bg-white rounded-[1.5rem] p-7 border border-slate-100 shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
-                    {[
-                      { name: "Our Faculty", href: "/faculty", icon: Users },
-                      { name: "Success Stories", href: "/results", icon: Trophy },
-                      { name: "Campus Gallery", href: "/gallery", icon: ImageIcon },
-                      { name: "Blogs", href: "/blog", icon: PenTool },
-                      { name: "Compare Batches", href: "/compare-batches", icon: GitCompare },
-                      { name: "Class Schedule", href: "/schedule", icon: Calendar },
-                      { name: "About Us", href: "/about", icon: Info },
-                      { name: "Fee Structure", href: "/pricing", icon: CreditCard },
-                    ].map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
-                      >
-                        <item.icon className="h-4 w-4 text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                        {item.name}
-                      </Link>
-                    ))}
+                <div className="w-[520px] bg-white rounded-[1.5rem] p-7 border border-slate-100 shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <div className="flex items-center gap-2.5 px-3 mb-5 border-l-2 border-indigo-500/30">
+                        <div className="p-1.5 bg-indigo-50 rounded-lg text-indigo-600 shadow-sm">
+                          <Users className="h-3.5 w-3.5" />
+                        </div>
+                        <p className="text-[11px] font-extrabold text-orange-600 uppercase tracking-widest">
+                          Student Excellence
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-1.5 pl-3 border-l-2 border-indigo-500/30 ml-[26px]">
+                        {[
+                          { name: "Our Faculty", href: "/faculty", icon: Users },
+                          { name: "Success Stories", href: "/results", icon: Trophy },
+                          { name: "ResultPrep Advantage", href: "/gallery", icon: ImageIcon },
+                          { name: "Blogs", href: "/blog", icon: PenTool },
+                        ].map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium relative before:absolute before:-left-[15px] before:top-1/2 before:w-3 before:h-[2px] before:bg-indigo-500/30 w-full ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                          >
+                            <item.icon className="h-4 w-4" />
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2.5 px-3 mb-5 border-l-2 border-indigo-500/30">
+                        <div className="p-1.5 bg-indigo-50 rounded-lg text-indigo-600 shadow-sm">
+                          <Info className="h-3.5 w-3.5" />
+                        </div>
+                        <p className="text-[11px] font-extrabold text-orange-600 uppercase tracking-widest">
+                          Planning & About
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-1.5 pl-3 border-l-2 border-indigo-500/30 ml-[26px]">
+                        {[
+                          { name: "Compare Batches", href: "/compare-batches", icon: GitCompare },
+                          { name: "Class Schedule", href: "/schedule", icon: Calendar },
+                          { name: "Fee Structure", href: "/pricing", icon: CreditCard },
+                          { name: "About Us", href: "/about", icon: Info },
+                        ].map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-slate-50 hover:text-indigo-600 transition-colors duration-200 text-sm font-medium relative before:absolute before:-left-[15px] before:top-1/2 before:w-3 before:h-[2px] before:bg-indigo-500/30 w-full ${pathname === item.href ? "bg-slate-50 text-indigo-600 font-bold" : "text-slate-700"}`}
+                          >
+                            <item.icon className="h-4 w-4" />
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -167,7 +202,7 @@ export function Navbar() {
             <Link href="/contact">
               <Button
                 variant="outline"
-                className={`h-10 px-5 rounded-full border-2 border-slate-900 hover:bg-slate-900 hover:text-white transition-all font-bold text-xs tracking-wide ${pathname === "/contact" ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+                className={`h-10 px-5 rounded-full border-2 border-orange-600 hover:bg-orange-600 hover:text-white transition-all font-bold text-xs tracking-wide ${pathname === "/contact" ? "bg-indigo-600 text-white" : "text-indigo-600 bg-transparent"}`}
               >
                 Contact Us
               </Button>
@@ -281,13 +316,13 @@ export function Navbar() {
               {[
                 { name: "Our Faculty", href: "/faculty" },
                 { name: "Success Stories", href: "/results" },
-                { name: "Campus Gallery", href: "/gallery" },
+                { name: "ResultPrep Advantage", href: "/gallery" },
                 { name: "Blogs", href: "/blog" },
                 { name: "Compare Batches", href: "/compare-batches" },
                 { name: "Class Schedule", href: "/schedule" },
-                { name: "About Us", href: "/about" },
                 { name: "Fee Structure", href: "/pricing" },
                 { name: "Contact", href: "/contact" },
+                { name: "About Us", href: "/about" },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -310,7 +345,7 @@ export function Navbar() {
               >
                 <Button
                   variant="outline"
-                  className={`w-full border-2 border-slate-900 hover:bg-slate-900 hover:text-white font-bold rounded-full py-6 text-base ${pathname === "/contact" ? "bg-slate-900 text-white" : "text-slate-900 bg-transparent"}`}
+                  className={`w-full border-2 border-orange-600 hover:bg-orange-600 hover:text-white font-bold rounded-full py-6 text-base ${pathname === "/contact" ? "bg-indigo-600 text-white" : "text-indigo-600 bg-transparent"}`}
                 >
                   Contact Us
                 </Button>

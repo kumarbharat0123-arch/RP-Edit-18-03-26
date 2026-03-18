@@ -278,7 +278,7 @@ export function Footer() {
         <div className="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <p>
             © {new Date().getFullYear()} ResultPrep. All rights reserved.
-            Offline Classroom Coaching for Excellence Since 2019.
+            Offline Classroom Coaching for Excellence Since 2023.
           </p>
           <div className="flex gap-6">
             <Link
@@ -296,6 +296,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    </footer >
   );
 }

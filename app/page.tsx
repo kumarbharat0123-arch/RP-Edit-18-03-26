@@ -46,7 +46,7 @@ export default function HomePage() {
                     <Link href="/book-trial">
                       <Button
                         size="lg"
-                        className="bg-orange-600 hover:bg-orange-700 text-white px-10 h-14 text-lg rounded-full transition-all shadow-xl hover:-translate-y-1 hover:shadow-orange-200 duration-300 w-full sm:w-auto"
+                        className="bg-transparent border-2 border-black hover:bg-blue-600 hover:border-blue-600 text-black hover:text-white px-10 h-14 text-lg rounded-full transition-all shadow-xl hover:-translate-y-1 hover:shadow-blue-200 duration-300 w-full sm:w-auto"
                       >
                         Book a Free Trial Class
                       </Button>
@@ -55,7 +55,7 @@ export default function HomePage() {
                       <Button
                         variant="outline"
                         size="lg"
-                        className="border-2 border-slate-200 hover:bg-slate-50 px-8 h-14 text-lg rounded-full bg-transparent w-full sm:w-auto"
+                        className="bg-transparent border-2 border-black hover:bg-blue-600 hover:border-blue-600 text-black hover:text-white px-8 h-14 text-lg rounded-full transition-all shadow-xl hover:-translate-y-1 hover:shadow-blue-200 duration-300 w-full sm:w-auto"
                       >
                         Why Offline?
                       </Button>
@@ -66,7 +66,7 @@ export default function HomePage() {
                       <Button
                         variant="outline"
                         size="lg"
-                        className="border-2 border-indigo-200 hover:bg-indigo-50 px-8 h-14 text-lg rounded-full bg-transparent text-indigo-700 hover:text-indigo-800"
+                        className="bg-transparent border-2 border-black hover:bg-blue-600 hover:border-blue-600 text-black hover:text-white px-8 h-14 text-lg rounded-full transition-all shadow-xl hover:-translate-y-1 hover:shadow-blue-200 duration-300"
                       >
                         Meet Our Mentors
                       </Button>
@@ -133,9 +133,8 @@ export default function HomePage() {
 
             <div className="text-center mt-4 relative z-10">
               <Link href="/results">
-                <Button className="rounded-full px-10 h-14 bg-purple-600 hover:bg-black text-white text-lg shadow-xl shadow-purple-900/20 group transition-all font-semibold">
+                <Button className="rounded-full px-8 h-12 bg-orange-600 hover:bg-black text-white shadow-md hover:shadow-lg transition-all font-semibold">
                   Know More
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
             </div>
@@ -147,21 +146,20 @@ export default function HomePage() {
 
         <section className="py-24 bg-gradient-to-br from-slate-50 to-white relative overflow-hidden">
           <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
+            <div className="text-center mb-6">
               <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4">Real Experiences, Real Results</h2>
               <p className="text-xl text-slate-600 max-w-2xl mx-auto">
                 Voices that matter. See how students and parents view their journey with ResultPrep.
               </p>
             </div>
 
-            <div className="max-w-7xl mx-auto relative pb-8 pt-8">
+            <div className="max-w-7xl mx-auto relative pb-8 pt-0">
               <HomeReviewsSlider />
 
               <div className="text-center mt-4">
                 <Link href="/testimonials">
                   <Button
-                    variant="outline"
-                    className="rounded-full border-slate-200 hover:bg-slate-50 px-8 h-12 bg-white shadow-sm hover:shadow-md transition-all font-semibold"
+                    className="rounded-full px-8 h-12 bg-orange-600 hover:bg-black text-white shadow-md hover:shadow-lg transition-all font-semibold"
                   >
                     Read all Reviews
                   </Button>
@@ -413,9 +411,10 @@ export default function HomePage() {
                       <div className="bg-indigo-50 p-4 rounded-xl mb-6">
                         <p className="text-indigo-900 font-semibold text-sm">✓ {item.benefit}</p>
                       </div>
-                      <div className="flex items-center gap-2 font-bold text-slate-900 text-lg">
-                        Explore Program{" "}
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                      <div className="mt-auto flex justify-center pt-4">
+                        <div className="inline-flex items-center px-8 py-3 rounded-full bg-transparent border-2 border-black group-hover:bg-blue-600 group-hover:border-blue-600 text-black group-hover:text-white transition-all duration-300 font-bold whitespace-nowrap shadow-lg group-hover:shadow-xl group-hover:-translate-y-1 group-hover:shadow-blue-200">
+                          Explore Program
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -461,10 +460,9 @@ export default function HomePage() {
             <div className="mt-16 flex justify-center">
               <Link href="/faculty">
                 <Button
-                  variant="outline"
-                  className="border-white/20 hover:bg-white/10 rounded-full h-12 px-8 text-white bg-transparent"
+                  className="rounded-full px-8 h-12 bg-orange-600 hover:bg-black text-white shadow-md hover:shadow-lg transition-all font-semibold"
                 >
-                  Meet all our educators
+                  Meet all our Educators
                 </Button>
               </Link>
             </div>

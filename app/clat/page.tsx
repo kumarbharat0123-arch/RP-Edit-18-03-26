@@ -3,7 +3,6 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { CheckCircle2, BookOpen, Globe2, Scale, BrainCircuit, Calculator, ArrowRight, FileQuestion, Target, Clock, AlertCircle, Fingerprint, Milestone, Shapes } from "lucide-react"
 import Link from "next/link"
-import InstagramFeed from "@/components/instagram-feed"
 
 const collegeImages = [
   "/NLS Bangalore.jpg",
@@ -233,9 +232,6 @@ export default function CLATPage() {
             </div>
           </div>
 
-          {/* Instagram Feed Section */}
-          <InstagramFeed />
-
           {/* Row 5: CTA Tile */}
           <div className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-3xl p-12 md:p-16 shadow-lg flex flex-col items-center text-center relative overflow-hidden group">
             <div className="absolute -right-20 -top-20 opacity-30 blur-3xl pointer-events-none">
@@ -261,6 +257,6 @@ export default function CLATPage() {
 
       </main>
       <Footer />
-    </div>
+    </div >
   )
 }

@@ -2,60 +2,75 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Calendar, Clock, ArrowRight, BookOpen, Target, TrendingUp } from "lucide-react"
+import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { BlogPattern } from "@/components/blog-pattern"
+import { BLOG_POSTS, CATEGORIES } from "@/lib/blog"
 
 export default function BlogPage() {
+  const featuredPost = BLOG_POSTS[0]; // For demonstration, using first post as featured
+  const gridPosts = BLOG_POSTS.slice(1);
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <Navbar />
       <main className="flex-grow pt-32 pb-24">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-orange-50 to-indigo-50 py-20">
+        <section className="bg-slate-50 py-20">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-5xl md:text-7xl font-serif text-slate-900 mb-6">Resources & Insights</h1>
-              <p className="text-xl text-slate-600 leading-relaxed">
+              <h1 className="text-5xl md:text-6xl font-serif text-slate-900 mb-6 font-medium">Resources & Insights</h1>
+              <p className="text-lg text-slate-600 leading-relaxed font-light">
                 Expert guidance, preparation strategies, and the latest updates on CLAT, IPMAT, and entrance exams
               </p>
             </div>
           </div>
         </section>
 
-        {/* Featured Article */}
-        <section className="py-24">
+        {/* Featured Article - Balanced Professional Layout */}
+        <section className="py-20">
           <div className="container mx-auto px-6">
             <div className="max-w-5xl mx-auto">
-              <Card className="border-none shadow-2xl rounded-3xl overflow-hidden">
-                <div className="grid md:grid-cols-2 gap-0">
-                  <div className="aspect-[4/3] bg-gradient-to-br from-slate-100 to-slate-200 relative">
-                    <div className="absolute inset-0 flex items-center justify-center p-12 text-center">
-                      <div className="text-slate-400 font-medium">Space for Featured Article Image</div>
+              <Card className="border border-slate-100 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)] rounded-[2rem] overflow-hidden group bg-white">
+                <div className="grid md:grid-cols-1 lg:grid-cols-4 gap-0">
+                  {/* Left Column: Structured Visual (1/4 width) */}
+                  <div className="lg:col-span-1 bg-slate-50 relative min-h-[300px] lg:min-h-full">
+                    <div className="absolute inset-0 opacity-100 transition-opacity duration-700">
+                      <BlogPattern index={0} className="w-full h-full scale-110 transition-transform duration-1000 group-hover:scale-100" />
                     </div>
-                    <div className="absolute top-4 left-4 bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">
+                    {/* Subtle Brand Accent Overlay (Very Light) */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-orange-600/5 to-transparent"></div>
+                    <div className="absolute top-6 left-6 bg-orange-600 text-white px-4 py-1.5 rounded-full text-[9px] font-black tracking-[0.2em] uppercase shadow-lg z-10">
                       Featured
                     </div>
                   </div>
-                  <CardContent className="p-12 flex flex-col justify-center">
-                    <div className="flex items-center gap-4 text-sm text-slate-500 mb-4">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4" />
-                        Dec 15, 2024
+
+                  {/* Right Column: Clean Content (3/4 width) */}
+                  <CardContent className="lg:col-span-3 p-8 md:p-12 lg:p-16 flex flex-col justify-center items-center text-center space-y-6">
+                    <div className="flex items-center gap-6 text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">
+                      <span className="flex items-center gap-2">
+                        <Calendar className="w-3.5 h-3.5 text-orange-600" />
+                        {featuredPost.date}
                       </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-4 h-4" />8 min read
+                      <div className="w-1.5 h-1.5 rounded-full bg-slate-200"></div>
+                      <span className="flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5 text-orange-600" />
+                        {featuredPost.read}
                       </span>
                     </div>
-                    <h2 className="text-3xl font-serif text-slate-900 mb-4">
-                      Complete CLAT 2025 Preparation Strategy: A Month-by-Month Guide
-                    </h2>
-                    <p className="text-slate-600 leading-relaxed mb-6">
-                      Master the art of CLAT preparation with our comprehensive guide covering logical reasoning, legal
-                      aptitude, current affairs, and time management strategies that helped our AIR 15 topper succeed.
-                    </p>
-                    <Link href="/blog/clat-2025-strategy">
-                      <Button className="bg-orange-600 hover:bg-orange-700 text-white rounded-full w-fit">
-                        Read Full Article <ArrowRight className="w-4 h-4 ml-2" />
+                    
+                    <div className="space-y-4">
+                      <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-serif text-slate-900 leading-[1.2] tracking-tight transition-colors duration-500 group-hover:text-orange-600">
+                        {featuredPost.title}
+                      </h2>
+                      <p className="text-slate-600 leading-relaxed text-base lg:text-lg font-light max-w-2xl mx-auto opacity-70">
+                        {featuredPost.excerpt}
+                      </p>
+                    </div>
+
+                    <Link href={`/blog/post/${featuredPost.slug}`} className="w-full flex justify-center pt-4">
+                      <Button className="bg-orange-600 hover:bg-blue-600 text-white rounded-full w-fit px-12 py-7 text-xl font-black transition-all duration-500 shadow-xl shadow-orange-600/20 hover:scale-105 active:scale-95">
+                        Read Full Article
                       </Button>
                     </Link>
                   </CardContent>
@@ -69,128 +84,68 @@ export default function BlogPage() {
         <section className="py-16 border-y border-slate-100">
           <div className="container mx-auto px-6">
             <div className="flex flex-wrap justify-center gap-4">
-              {["All Articles", "CLAT Prep", "IPMAT Tips", "Study Strategies", "Current Affairs", "Mock Tests"].map(
-                (cat, i) => (
+              {CATEGORIES.map((cat, i) => (
+                <Link href={cat.slug === "all" ? "/blog" : `/blog/${cat.slug}`} key={i}>
                   <Button
-                    key={i}
-                    variant={i === 0 ? "default" : "outline"}
-                    className={`rounded-full ${
-                      i === 0
-                        ? "bg-orange-600 hover:bg-orange-700 text-white"
-                        : "border-slate-200 hover:bg-slate-50 bg-transparent text-slate-700"
-                    }`}
+                    variant={cat.slug === "all" ? "default" : "outline"}
+                    className={`rounded-full transition-all duration-300 ${cat.slug === "all"
+                      ? "bg-orange-600 hover:bg-blue-600 text-white"
+                      : "border-slate-200 hover:bg-blue-600 hover:text-white hover:border-blue-600 bg-transparent text-slate-700"
+                      }`}
                   >
-                    {cat}
+                    {cat.name}
                   </Button>
-                ),
-              )}
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Blog Grid */}
+        {/* Blog Grid - Pinterest Masonry Style */}
         <section className="py-24">
           <div className="container mx-auto px-6">
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {[
-                {
-                  category: "CLAT Prep",
-                  title: "Top 10 Legal Reasoning Questions Every CLAT Aspirant Must Practice",
-                  excerpt:
-                    "Master legal reasoning with these crucial question types that appear frequently in CLAT exams.",
-                  date: "Dec 10, 2024",
-                  read: "6 min",
-                  icon: BookOpen,
-                },
-                {
-                  category: "IPMAT Tips",
-                  title: "Quantitative Aptitude Shortcuts for IPMAT: Save 30% Time",
-                  excerpt:
-                    "Learn advanced techniques and mental math tricks used by IIM toppers to solve quant problems faster.",
-                  date: "Dec 8, 2024",
-                  read: "7 min",
-                  icon: Target,
-                },
-                {
-                  category: "Study Strategy",
-                  title: "How to Balance School and Entrance Exam Preparation in Class 12",
-                  excerpt:
-                    "A practical timetable and prioritization framework for managing boards and competitive exams.",
-                  date: "Dec 5, 2024",
-                  read: "5 min",
-                  icon: TrendingUp,
-                },
-                {
-                  category: "Current Affairs",
-                  title: "December 2024 Current Affairs Digest for CLAT",
-                  excerpt: "Monthly compilation of important national and international events for CLAT preparation.",
-                  date: "Dec 1, 2024",
-                  read: "10 min",
-                  icon: BookOpen,
-                },
-                {
-                  category: "Mock Tests",
-                  title: "How to Analyze Your CLAT Mock Test Performance Effectively",
-                  excerpt:
-                    "A step-by-step guide to identifying weak areas and improving accuracy through mock analysis.",
-                  date: "Nov 28, 2024",
-                  read: "8 min",
-                  icon: Target,
-                },
-                {
-                  category: "IPMAT Tips",
-                  title: "Common Mistakes in IPMAT Verbal Ability Section",
-                  excerpt: "Avoid these frequent errors that cost students marks in reading comprehension and grammar.",
-                  date: "Nov 25, 2024",
-                  read: "6 min",
-                  icon: TrendingUp,
-                },
-              ].map((article, i) => (
-                <Card
-                  key={i}
-                  className="border-none shadow-lg rounded-3xl overflow-hidden group hover:shadow-xl transition-all duration-300"
-                >
-                  <CardContent className="p-0">
-                    <div className="aspect-video bg-gradient-to-br from-slate-100 to-slate-200 relative overflow-hidden">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <article.icon className="w-12 h-12 text-slate-300" />
-                      </div>
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-slate-700">
-                        {article.category}
-                      </div>
-                    </div>
-                    <div className="p-6 space-y-4">
-                      <div className="flex items-center gap-3 text-xs text-slate-500">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {article.date}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {article.read}
-                        </span>
-                      </div>
-                      <h3 className="text-xl font-serif text-slate-900 group-hover:text-orange-600 transition-colors">
-                        {article.title}
-                      </h3>
-                      <p className="text-slate-600 leading-relaxed text-sm">{article.excerpt}</p>
-                      <Button
-                        variant="ghost"
-                        className="text-orange-600 hover:text-orange-700 p-0 h-auto font-semibold"
-                      >
-                        Read More <ArrowRight className="w-4 h-4 ml-2" />
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+            <div className="max-w-6xl mx-auto columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+              {gridPosts.map((post, i) => (
+                <div key={i} className="break-inside-avoid">
+                  <Link href={`/blog/post/${post.slug}`} className="block group">
+                    <Card
+                      className="h-full border border-slate-100 shadow-md rounded-[2rem] overflow-hidden group hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 bg-white"
+                    >
+                      <CardContent className="p-0">
+                        <div className={`relative overflow-hidden ${
+                          i % 3 === 0 ? "aspect-[4/3]" : i % 3 === 1 ? "aspect-square" : "aspect-video"
+                        } bg-slate-50`}>
+                          <BlogPattern index={i + 1} className="w-full h-full transition-transform duration-1000 group-hover:scale-105" />
+                          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold tracking-widest text-slate-700 uppercase">
+                            {post.category}
+                          </div>
+                        </div>
+                        <div className="p-8 space-y-6">
+                          <div className="flex items-center gap-4 text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
+                            <span className="flex items-center gap-1.5">
+                              <Calendar className="w-3.5 h-3.5" />
+                              {post.date}
+                            </span>
+                            <span className="flex items-center gap-1.5">
+                              <Clock className="w-3.5 h-3.5" />
+                              {post.read}
+                            </span>
+                          </div>
+                          <h3 className="text-2xl font-serif text-slate-900 group-hover:text-orange-600 transition-colors leading-snug">
+                            {post.title}
+                          </h3>
+                          <p className="text-slate-500 leading-relaxed text-sm font-light line-clamp-3">{post.excerpt}</p>
+                          <div className="pt-2 flex justify-center">
+                            <Button className="bg-orange-600 hover:bg-blue-600 text-white rounded-full px-10 py-5 text-sm font-black transition-all duration-500 shadow-lg shadow-orange-600/20 hover:scale-105 active:scale-95">
+                              Read Full Article
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                </div>
               ))}
-            </div>
-
-            {/* Load More */}
-            <div className="text-center mt-12">
-              <Button variant="outline" className="rounded-full border-slate-200 hover:bg-slate-50 px-8 bg-transparent">
-                Load More Articles
-              </Button>
             </div>
           </div>
         </section>

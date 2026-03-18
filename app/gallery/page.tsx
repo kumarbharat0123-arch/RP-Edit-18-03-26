@@ -13,6 +13,8 @@ const galleryImages = [
   { src: "/RP5.jpg", alt: "ResultPrep Study Environment" },
   { src: "/RP7.jpg", alt: "ResultPrep Students" },
   { src: "/RP9.jpg", alt: "ResultPrep Campus" },
+  { src: "/ResultPrep Class.webp", alt: "ResultPrep Classroom" },
+  { src: "/Resultprep Front.jpeg", alt: "ResultPrep Front Entrance", className: "aspect-square object-top" },
 ]
 
 const facilities = [
@@ -50,7 +52,7 @@ export default function GalleryPage() {
           <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-indigo-500/10 rounded-full blur-3xl -mr-48 -mt-48 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl -ml-36 -mb-36 pointer-events-none" />
 
-          <div className="relative z-10 container mx-auto px-6 max-w-6xl pt-32 pb-20">
+          <div className="relative z-10 container mx-auto px-6 max-w-6xl pt-28 pb-12">
             <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
 
               {/* Left: Text */}
@@ -59,7 +61,7 @@ export default function GalleryPage() {
                   <MapPin className="w-3 h-3" /> ResultPrep — Offline Classrooms
                 </div>
                 <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight tracking-tight">
-                  Life at <span className="text-indigo-200">ResultPrep</span>
+                  <span className="text-indigo-200">ResultPrep</span> Advantage
                 </h1>
                 <p className="text-xl text-indigo-100 mb-4 font-medium leading-relaxed">
                   A glimpse into the academic environment where students prepare for CLAT, IPMAT, and CUET.
@@ -92,9 +94,9 @@ export default function GalleryPage() {
         </section>
 
         {/* SECTION 2: FACILITIES */}
-        <section className="py-20 md:py-28 bg-white">
+        <section className="py-12 md:py-16 bg-white">
           <div className="container mx-auto px-6 max-w-6xl">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black uppercase tracking-widest mb-6">
                 <CheckCircle className="w-4 h-4" /> What We Offer
               </div>
@@ -129,9 +131,9 @@ export default function GalleryPage() {
         </section>
 
         {/* SECTION 3: LEARNING ENVIRONMENT + GALLERY GRID */}
-        <section className="py-20 md:py-28 bg-slate-50">
+        <section className="py-12 md:py-16 bg-slate-50">
           <div className="container mx-auto px-6 max-w-6xl">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black uppercase tracking-widest mb-6">
                 <Users className="w-4 h-4" /> Our Classrooms
               </div>
@@ -143,20 +145,18 @@ export default function GalleryPage() {
               </p>
             </div>
 
-            {/* Gallery Grid — 4 columns, compact tiles, no captions */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Gallery Grid — 3 columns Pinterest-style, no captions */}
+            <div className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4">
               {galleryImages.map((img, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden rounded-[1.5rem] border border-slate-100 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-500"
+                  className={`group relative overflow-hidden rounded-[1.5rem] border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-500 break-inside-avoid ${img.className || ""}`}
                 >
-                  <div className="aspect-[3/4] overflow-hidden">
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className={`w-full group-hover:scale-105 transition-transform duration-700 ${img.className ? img.className : "h-auto"} object-cover`}
+                  />
                 </div>
               ))}
             </div>
@@ -164,9 +164,9 @@ export default function GalleryPage() {
         </section>
 
         {/* SECTION 4: THE APPROACH */}
-        <section className="py-20 md:py-28 bg-gradient-to-br from-indigo-50/40 via-white to-blue-50/30">
+        <section className="pt-4 md:pt-8 pb-12 md:pb-16 bg-gradient-to-br from-indigo-50/40 via-white to-blue-50/30">
           <div className="container mx-auto px-6 max-w-6xl">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black uppercase tracking-widest mb-6">
                 <TrendingUp className="w-4 h-4" /> Our Method
               </div>
@@ -195,11 +195,11 @@ export default function GalleryPage() {
         </section>
 
         {/* SECTION 5: STUDENT JOURNEY TIMELINE */}
-        <section className="py-20 md:py-28 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 relative overflow-hidden">
+        <section className="py-12 md:py-16 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -mr-48 -mt-48" />
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -ml-48 -mb-48" />
           <div className="relative z-10 container mx-auto px-6 max-w-6xl">
-            <div className="text-center mb-16">
+            <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-indigo-200 text-xs font-black uppercase tracking-widest mb-6 backdrop-blur-sm">
                 <TrendingUp className="w-4 h-4" /> Student Progress
               </div>
@@ -232,7 +232,7 @@ export default function GalleryPage() {
         </section>
 
         {/* SECTION 6+7: COMMUNITY + CTA — Side by Side */}
-        <section className="py-20 md:py-28 bg-white">
+        <section className="py-12 md:py-16 bg-white">
           <div className="container mx-auto px-6 max-w-6xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
@@ -282,7 +282,7 @@ export default function GalleryPage() {
                   <p className="text-lg text-indigo-200 mb-10 font-light leading-relaxed">
                     Visit our centre and see a focused learning environment designed to help students succeed in CLAT, IPMAT, and CUET.
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-4">
+                  <div className="flex flex-col sm:flex-row gap-4 relative z-20">
                     <Link href="/book-trial">
                       <button className="h-13 px-8 py-3.5 rounded-full bg-white text-indigo-900 hover:bg-indigo-50 transition-all shadow-xl font-bold text-sm hover:-translate-y-1 inline-flex items-center gap-2 w-full sm:w-auto justify-center">
                         Book a Free Trial Class
